@@ -1,0 +1,185 @@
+
+<div class="pets-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <span class="small-heading">PET HOUSE / ADMIN</span>
+      <h1>🐾 Manage Pets</h1>
+      <p>View and manage all pets available in Pet House.</p>
+    </div>
+
+    <button class="add-btn" routerLink="/admin/add-pet">
+      ＋ Add New Pet
+    </button>
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="stats-row">
+
+    <div class="stat-card total">
+      <div class="stat-icon">🐾</div>
+      <div>
+        <h3>Total Pets</h3>
+        <h2>{{ pets.length }}</h2>
+        <span>All registered pets</span>
+      </div>
+    </div>
+
+    <div class="stat-card available-card">
+      <div class="stat-icon">💚</div>
+      <div>
+        <h3>Available Pets</h3>
+        <h2>{{ availablePetsCount }}</h2>
+        <span>Ready for adoption</span>
+      </div>
+    </div>
+
+    <div class="stat-card adopted-card">
+      <div class="stat-icon">❤️</div>
+      <div>
+        <h3>Adopted Pets</h3>
+        <h2>{{ adoptedPetsCount }}</h2>
+        <span>Found loving homes</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SEARCH SECTION -->
+  <div class="search-section">
+
+    <div>
+      <h2>Pet List</h2>
+      <p>Manage all your registered pets here.</p>
+    </div>
+
+    <div class="search-box">
+      <span>🔍</span>
+
+      <input
+        type="text"
+        placeholder="Search name, breed or category..."
+        [(ngModel)]="searchText">
+    </div>
+
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-box" *ngIf="loading">
+    <span>🐾</span>
+    <p>Loading pets...</p>
+  </div>
+
+  <!-- ERROR -->
+  <div class="error-box" *ngIf="errorMessage">
+    {{ errorMessage }}
+
+    <button (click)="loadPets()">
+      Retry
+    </button>
+  </div>
+
+  <!-- PET TABLE -->
+  <div class="table-container" *ngIf="!loading && !errorMessage">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Pet</th>
+          <th>Breed</th>
+          <th>Category</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let pet of filteredPets">
+
+          <!-- PET DETAILS -->
+          <td>
+            <div class="pet-info">
+
+              <img
+                [src]="pet.image || 'https://placehold.co/100x100?text=Pet'"
+                [alt]="pet.name"
+                class="pet-image">
+
+              <strong>{{ pet.name }}</strong>
+
+            </div>
+          </td>
+
+          <td>{{ pet.breed }}</td>
+
+          <td>
+            <span class="category-badge">
+              {{ pet.category }}
+            </span>
+          </td>
+
+          <td>{{ pet.age }}</td>
+
+          <td>{{ pet.gender }}</td>
+
+          <td>{{ pet.location }}</td>
+
+          <!-- ADOPTION STATUS -->
+          <td>
+            <span
+              class="status"
+              [class.available]="pet.adoptionStatus === 'Available'"
+              [class.adopted]="pet.adoptionStatus === 'Adopted'">
+
+              {{ pet.adoptionStatus }}
+
+            </span>
+          </td>
+
+          <!-- ACTIONS -->
+          <td>
+            <div class="action-buttons">
+              <button
+              class="edit-btn"
+              title="Edit Pet"
+              [routerLink]="['/admin/edit-pet', pet._id]">
+              ✏️
+              </button>
+
+              <button
+                class="delete-btn"
+                title="Delete Pet"
+                (click)="deletePet(pet._id)">
+                🗑️
+              </button>
+
+            </div>
+          </td>
+
+        </tr>
+
+        <!-- NO DATA -->
+        <tr *ngIf="filteredPets.length === 0">
+          <td colspan="8" class="no-data">
+            🐾 No pets found!
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="table-footer" *ngIf="!loading">
+    Showing {{ filteredPets.length }} of {{ pets.length }} pets
+  </div>
+
+</div>

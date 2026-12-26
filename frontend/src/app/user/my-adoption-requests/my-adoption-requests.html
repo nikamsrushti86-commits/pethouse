@@ -1,0 +1,230 @@
+<app-user-navbar></app-user-navbar>
+
+<!-- HERO SECTION -->
+
+<section class="request-hero">
+
+  <div>
+    <span>🐾 PET HOUSE</span>
+
+    <h1>My Adoption Requests ❤️</h1>
+
+    <p>
+      Keep track of your adoption applications
+      and follow your journey towards finding
+      your perfect furry friend.
+    </p>
+  </div>
+
+  <img
+    src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=600"
+    alt="Happy dog">
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="stats-section">
+
+  <div class="stat-card">
+    <span>📋</span>
+    <h2>{{ totalRequests }}</h2>
+    <p>Total Requests</p>
+  </div>
+
+  <div class="stat-card">
+    <span>⏳</span>
+    <h2>{{ pendingRequests }}</h2>
+    <p>Pending Requests</p>
+  </div>
+
+  <div class="stat-card">
+    <span>✅</span>
+    <h2>{{ approvedRequests }}</h2>
+    <p>Approved Requests</p>
+  </div>
+
+  <div class="stat-card">
+    <span>❌</span>
+    <h2>{{ rejectedRequests }}</h2>
+    <p>Rejected Requests</p>
+  </div>
+
+</section>
+
+
+<!-- REQUESTS SECTION -->
+
+<section class="requests-section">
+
+  <div class="section-heading">
+
+    <span>YOUR APPLICATIONS</span>
+
+    <h2>Adoption Request History</h2>
+
+    <p>Here you can view all your pet adoption requests.</p>
+
+  </div>
+
+
+  <!-- LOADING MESSAGE -->
+
+  <div class="empty-message" *ngIf="loading">
+    <h2>⏳ Loading Your Requests...</h2>
+    <p>Please wait while we fetch your adoption details.</p>
+  </div>
+
+
+  <!-- ERROR MESSAGE -->
+
+  <div class="empty-message" *ngIf="!loading && errorMessage">
+    <h2>⚠️ Something Went Wrong!</h2>
+    <p>{{ errorMessage }}</p>
+
+    <button (click)="loadMyRequests()">
+      Try Again
+    </button>
+  </div>
+
+
+  <!-- REQUEST CARDS -->
+
+  <div class="request-grid"
+       *ngIf="!loading && !errorMessage && requests.length > 0">
+
+    <div class="request-card"
+         *ngFor="let request of requests">
+
+      <div class="pet-image">
+
+        <img
+          [src]="request.petId?.image || 'https://placehold.co/600x400?text=Pet'"
+          [alt]="request.petId?.name || 'Pet'">
+
+        <span
+          class="status"
+          [ngClass]="request.status.toLowerCase()">
+
+          {{ request.status }}
+
+        </span>
+
+      </div>
+
+
+      <div class="request-content">
+
+        <h3>{{ request.petId?.name || 'Pet Details Unavailable' }}</h3>
+
+        <p class="breed">
+          {{ request.petId?.breed || 'Breed not available' }}
+          •
+          {{ request.petId?.category || 'Category not available' }}
+        </p>
+
+        <p>
+          {{ request.reason }}
+        </p>
+
+        <div class="request-date">
+          📅 Applied On:
+          {{ request.createdAt | date:'dd MMMM yyyy' }}
+        </div>
+
+        <button (click)="viewDetails(request)">
+          View Details →
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- EMPTY MESSAGE -->
+
+  <div class="empty-message"
+       *ngIf="!loading && !errorMessage && requests.length === 0">
+
+    <h2>🐾 No Adoption Requests Yet!</h2>
+
+    <p>Explore our pets and find your new best friend.</p>
+
+    <a routerLink="/user/view-pets-gallery">
+      Explore Pets
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- DETAILS POPUP -->
+
+<div class="modal-overlay" *ngIf="selectedRequest">
+
+  <div class="modal-card">
+
+    <button class="close-btn" (click)="closeDetails()">×</button>
+
+    <h2>🐾 Adoption Details</h2>
+
+    <img
+      [src]="selectedRequest.petId?.image || 'https://placehold.co/600x400?text=Pet'"
+      [alt]="selectedRequest.petId?.name || 'Pet'">
+
+    <h3>{{ selectedRequest.petId?.name || 'Pet Details Unavailable' }}</h3>
+
+    <p>
+      Category:
+      {{ selectedRequest.petId?.category || 'Not available' }}
+    </p>
+
+    <p>
+      Breed:
+      {{ selectedRequest.petId?.breed || 'Not available' }}
+    </p>
+
+    <p>
+      Applicant Name:
+      {{ selectedRequest.fullName }}
+    </p>
+
+    <p>
+      Phone:
+      {{ selectedRequest.phone }}
+    </p>
+
+    <p>
+      Address:
+      {{ selectedRequest.address }}
+    </p>
+
+    <p>
+      Application Date:
+      {{ selectedRequest.createdAt | date:'dd MMMM yyyy' }}
+    </p>
+
+    <p>
+      Status:
+      <strong>{{ selectedRequest.status }}</strong>
+    </p>
+
+    <p>
+      Reason:
+      {{ selectedRequest.reason }}
+    </p>
+
+    <button class="close-modal" (click)="closeDetails()">
+      Close
+    </button>
+
+  </div>
+
+</div>
+
+
+<app-user-footer></app-user-footer>

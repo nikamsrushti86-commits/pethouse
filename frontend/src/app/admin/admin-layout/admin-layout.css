@@ -1,0 +1,151 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #FFF8F2;
+}
+
+.admin-container {
+  display: flex;
+  min-height: 100vh;
+  background: #FFF8F2;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 270px;
+  min-width: 270px;
+  background: #FFFFFF;
+  padding: 25px 15px;
+  box-shadow: 3px 0 15px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.logo h2 {
+  color: #F58220;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.logo p {
+  color: #999;
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.menu-title {
+  color: #AAAAAA;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 10px 12px 15px;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 12px;
+  margin-bottom: 7px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: #555;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #F58220;
+  color: #FFFFFF;
+}
+
+.logout {
+  margin-top: auto;
+}
+
+.logout a {
+  color: #E74C3C;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 25px 30px;
+}
+
+/* TOP NAVBAR */
+.top-navbar {
+  background: #FFFFFF;
+  padding: 18px 25px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+  margin-bottom: 25px;
+}
+
+.top-navbar h2 {
+  color: #333;
+  font-size: 23px;
+}
+
+.top-navbar p {
+  color: #999;
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-icon {
+  background: #FFF0E2;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.admin-profile h4 {
+  color: #333;
+}
+
+.admin-profile small {
+  color: #999;
+}
+
+/* RESPONSIVE */
+@media (max-width: 750px) {
+  .admin-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .main-content {
+    padding: 15px;
+  }
+}

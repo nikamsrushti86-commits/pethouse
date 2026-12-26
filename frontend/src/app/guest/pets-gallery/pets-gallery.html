@@ -1,0 +1,81 @@
+
+<app-guest-navbar></app-guest-navbar>
+
+<div class="gallery-container">
+
+  <div class="gallery-header">
+    <h1>🐾 Our Pets Gallery</h1>
+    <p>Meet Our Lovely Pets and Find Your Perfect Companion!</p>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-section">
+    <input
+      type="text"
+      placeholder="Search by pet name or breed..."
+      [(ngModel)]="searchText">
+  </div>
+
+  <!-- CATEGORY FILTER -->
+  <div class="filter-buttons">
+    <button
+      *ngFor="let category of categories"
+      [class.active]="selectedCategory === category"
+      (click)="filterPets(category)">
+      {{ category }}
+    </button>
+  </div>
+
+  <!-- PET IMAGE CARDS -->
+  <div class="pets-grid">
+
+    <div
+      class="pet-card"
+      *ngFor="let pet of filteredPets">
+
+      <div class="pet-image">
+
+        <img
+          *ngIf="pet.image"
+          [src]="pet.image"
+          [alt]="pet.name"
+          (error)="onImageError(pet)">
+
+        <div
+          class="image-placeholder"
+          *ngIf="!pet.image">
+          🐾
+        </div>
+
+      </div>
+
+      <div class="pet-info">
+
+        <h2>{{ pet.name }}</h2>
+
+        <p><strong>Category:</strong> {{ pet.category }}</p>
+        <p><strong>Breed:</strong> {{ pet.breed }}</p>
+        <p><strong>Age:</strong> {{ pet.age }}</p>
+        <p><strong>Gender:</strong> {{ pet.gender }}</p>
+
+        <p *ngIf="pet.description">
+          {{ pet.description }}
+        </p>
+
+        <span class="status">
+          {{ pet.status }}
+        </span>
+
+        <button
+          class="adopt-btn"
+          (click)="adoptPet(pet)">
+          Adopt Now ❤️
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+<app-guest-footer></app-guest-footer>

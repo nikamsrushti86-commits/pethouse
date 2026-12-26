@@ -1,0 +1,236 @@
+
+<div class="donation-container">
+
+  <div class="page-header">
+    <div>
+      <h1>❤️ Manage Donations & Volunteers</h1>
+      <p>Manage donations and volunteer registrations</p>
+    </div>
+
+    <button class="refresh-btn" (click)="loadDonations(); loadVolunteers()">
+      🔄 Refresh
+    </button>
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="stats-container">
+
+    <div class="stats-card">
+      <h3>Total Donations</h3>
+      <h2>₹{{ totalDonations }}</h2>
+      <span>💰 Donation Amount</span>
+    </div>
+
+    <div class="stats-card">
+      <h3>Total Volunteers</h3>
+      <h2>{{ totalVolunteers }}</h2>
+      <span>🤝 Registered Volunteers</span>
+    </div>
+
+    <div class="stats-card">
+      <h3>Donation Records</h3>
+      <h2>{{ donations.length }}</h2>
+      <span>📋 Total Transactions</span>
+    </div>
+
+  </div>
+
+  <!-- TABS -->
+  <div class="tab-container">
+
+    <button
+      [class.active]="activeTab === 'donations'"
+      (click)="activeTab = 'donations'; searchText = ''">
+      💰 Donations
+    </button>
+
+    <button
+      [class.active]="activeTab === 'volunteers'"
+      (click)="activeTab = 'volunteers'; searchText = ''">
+      🤝 Volunteers
+    </button>
+
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      placeholder="🔍 Search by name or email..."
+    />
+  </div>
+
+  <!-- DONATIONS TABLE -->
+  <div class="data-box" *ngIf="activeTab === 'donations'">
+
+    <h2>Donation Records</h2>
+
+    <div class="table-responsive">
+      <table>
+
+        <thead>
+          <tr>
+            <th>Sr.No</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let donation of filteredDonations; let i = index">
+
+            <td>{{ i + 1 }}</td>
+            <td>{{ donation.name }}</td>
+            <td>{{ donation.email }}</td>
+            <td>{{ donation.phone || 'N/A' }}</td>
+            <td>₹{{ donation.amount }}</td>
+
+            <td>
+              {{ donation.createdAt ? (donation.createdAt | date:'dd/MM/yyyy') : 'N/A' }}
+            </td>
+
+            <td class="action-buttons">
+
+              <button class="view-btn" (click)="viewDonation(donation)">
+                👁 View
+              </button>
+
+              <button class="delete-btn" (click)="deleteDonation(donation._id)">
+                🗑 Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredDonations.length === 0">
+            <td colspan="7" class="no-data">
+              No Donations Found 🐾
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+
+  <!-- VOLUNTEERS TABLE -->
+  <div class="data-box" *ngIf="activeTab === 'volunteers'">
+
+    <h2>Volunteer Records</h2>
+
+    <div class="table-responsive">
+      <table>
+
+        <thead>
+          <tr>
+            <th>Sr.No</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Interest</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let volunteer of filteredVolunteers; let i = index">
+
+            <td>{{ i + 1 }}</td>
+            <td>{{ volunteer.name }}</td>
+            <td>{{ volunteer.email }}</td>
+            <td>{{ volunteer.phone || 'N/A' }}</td>
+            <td>{{ volunteer.interest || 'N/A' }}</td>
+
+            <td>
+              {{ volunteer.createdAt ? (volunteer.createdAt | date:'dd/MM/yyyy') : 'N/A' }}
+            </td>
+
+            <td class="action-buttons">
+
+              <button class="view-btn" (click)="viewVolunteer(volunteer)">
+                👁 View
+              </button>
+
+              <button class="delete-btn" (click)="deleteVolunteer(volunteer._id)">
+                🗑 Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredVolunteers.length === 0">
+            <td colspan="7" class="no-data">
+              No Volunteers Found 🐾
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+
+  <!-- DONATION MODAL -->
+  <div class="modal-overlay" *ngIf="selectedDonation">
+
+    <div class="details-modal">
+
+      <div class="modal-header">
+        <h2>Donation Details</h2>
+        <button class="close-btn" (click)="closeDonation()">✖</button>
+      </div>
+
+      <div class="modal-body">
+        <p><strong>Name:</strong> {{ selectedDonation.name }}</p>
+        <p><strong>Email:</strong> {{ selectedDonation.email }}</p>
+        <p><strong>Phone:</strong> {{ selectedDonation.phone || 'N/A' }}</p>
+        <p><strong>Amount:</strong> ₹{{ selectedDonation.amount }}</p>
+        <p><strong>Payment Method:</strong> {{ selectedDonation.paymentMethod || 'N/A' }}</p>
+        <p><strong>Message:</strong> {{ selectedDonation.message || 'N/A' }}</p>
+      </div>
+
+      <button class="close-modal-btn" (click)="closeDonation()">Close</button>
+
+    </div>
+
+  </div>
+
+  <!-- VOLUNTEER MODAL -->
+  <div class="modal-overlay" *ngIf="selectedVolunteer">
+
+    <div class="details-modal">
+
+      <div class="modal-header">
+        <h2>Volunteer Details</h2>
+        <button class="close-btn" (click)="closeVolunteer()">✖</button>
+      </div>
+
+      <div class="modal-body">
+        <p><strong>Name:</strong> {{ selectedVolunteer.name }}</p>
+        <p><strong>Email:</strong> {{ selectedVolunteer.email }}</p>
+        <p><strong>Phone:</strong> {{ selectedVolunteer.phone || 'N/A' }}</p>
+        <p><strong>Address:</strong> {{ selectedVolunteer.address || 'N/A' }}</p>
+        <p><strong>Interest:</strong> {{ selectedVolunteer.interest || 'N/A' }}</p>
+        <p><strong>Message:</strong> {{ selectedVolunteer.message || 'N/A' }}</p>
+      </div>
+
+      <button class="close-modal-btn" (click)="closeVolunteer()">Close</button>
+
+    </div>
+
+  </div>
+
+</div>

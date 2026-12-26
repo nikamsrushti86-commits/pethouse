@@ -1,0 +1,133 @@
+
+<app-guest-navbar></app-guest-navbar>
+
+<section class="contact-hero">
+  <div class="hero-content">
+    <span class="tag">🐾 PET HOUSE</span>
+    <h1>Get In Touch With Us!</h1>
+    <p>
+      Have questions about pet adoption, pet care or our services?
+      We are always happy to help you and your furry friends.
+    </p>
+  </div>
+</section>
+
+<section class="contact-section">
+
+  <!-- CONTACT INFORMATION -->
+  <div class="contact-info">
+    <h2>Let's Talk About Your Pets ❤️</h2>
+    <p>
+      We love pets as much as you do!
+      Contact us for any queries or assistance.
+    </p>
+
+    <div class="info-item">
+      <span>📍</span>
+      <div>
+        <h3>Our Address</h3>
+        <p>Pet House, Maharashtra, India</p>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <span>📞</span>
+      <div>
+        <h3>Phone Number</h3>
+        <p>+91 9876543210</p>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <span>📧</span>
+      <div>
+        <h3>Email Address</h3>
+        <p>pethouse@gmail.com</p>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <span>🕒</span>
+      <div>
+        <h3>Working Hours</h3>
+        <p>Monday - Saturday: 9 AM - 6 PM</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT FORM -->
+  <div class="contact-form">
+    <h2>Send Us A Message 🐾</h2>
+
+    <div *ngIf="successMessage" class="success-message" role="status">
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message" role="alert">
+      {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="sendMessage()" #contactForm="ngForm">
+
+      <div class="form-group">
+        <label>Your Name</label>
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="contact.name"
+          placeholder="Enter your name"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="contact.email"
+          placeholder="Enter your email"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input
+          type="tel"
+          name="phone"
+          [(ngModel)]="contact.phone"
+          placeholder="Enter your phone number"
+          maxlength="10"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label>Subject</label>
+        <input
+          type="text"
+          name="subject"
+          [(ngModel)]="contact.subject"
+          placeholder="Enter subject"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea
+          rows="5"
+          name="message"
+          [(ngModel)]="contact.message"
+          placeholder="Write your message here..."
+          required></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="send-btn"
+        [disabled]="isLoading || contactForm.invalid">
+        {{ isLoading ? 'Sending...' : 'Send Message 🐾' }}
+      </button>
+
+    </form>
+  </div>
+
+</section>

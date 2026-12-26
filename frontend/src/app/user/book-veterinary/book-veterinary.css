@@ -1,0 +1,340 @@
+
+/* ================= DOCTOR DROPDOWN ================= */
+
+.form-group select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 15px;
+  border: 2px solid #ff783c;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #333333;
+  font-size: 15px;
+  cursor: pointer;
+  outline: none;
+  box-sizing: border-box;
+  transition: 0.3s ease;
+}
+
+/* DROPDOWN FOCUS */
+
+.form-group select:focus {
+  border-color: #e85d20;
+  box-shadow: 0 0 5px rgba(255, 120, 60, 0.4);
+}
+
+/* DROPDOWN OPTIONS */
+
+.form-group select option {
+  background-color: #ffffff;
+  color: #333333;
+  padding: 10px;
+}
+
+/* DOCTOR INFO MESSAGE */
+
+.form-group small {
+  display: block;
+  color: #ff783c;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* ERROR MESSAGE */
+
+.error-message {
+  color: #dc3545;
+  font-weight: bold;
+  margin-top: 15px;
+  text-align: center;
+}
+
+/* SUBMIT BUTTON */
+
+button[type="submit"] {
+  background-color: #ff783c;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 25px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #e85d20;
+}
+
+button[type="submit"]:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* ================= BOOK VETERINARY PAGE ================= */
+
+.booking-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 25px;
+  background: #fff7f2;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.page-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.page-heading h1 {
+  color: #ff783c;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.page-heading p {
+  color: #777;
+  font-size: 15px;
+}
+
+/* MAIN CONTAINER */
+
+.booking-container {
+  display: grid;
+  grid-template-columns: 0.85fr 1.5fr;
+  gap: 25px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* LEFT INFO */
+
+.booking-info {
+  background: linear-gradient(135deg, #ff783c, #ff9b65);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 5px 18px rgba(255, 120, 60, 0.2);
+}
+
+.info-content {
+  width: 100%;
+}
+
+.paw-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.info-content h2 {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.info-content p {
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.info-list {
+  margin-top: 25px;
+}
+
+.info-list div {
+  margin: 15px 0;
+  font-size: 14px;
+}
+
+.info-bottom {
+  margin-top: 35px;
+  border-top: 1px solid rgba(255,255,255,0.4);
+  padding-top: 20px;
+}
+
+/* RIGHT FORM */
+
+.booking-form {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.booking-form h2 {
+  color: #ff783c;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #777;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+/* FORM ROW */
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.form-group label {
+  display: block;
+  color: #49301f;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+/* INPUTS AND SELECTS */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  min-height: 45px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #333333;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+  outline: none;
+  transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #ff783c;
+  box-shadow: 0 0 5px rgba(255, 120, 60, 0.25);
+}
+
+.form-group select {
+  cursor: pointer;
+}
+
+.form-group select option {
+  background: #ffffff;
+  color: #333333;
+  padding: 10px;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* DOCTOR DROPDOWN */
+
+select[name="doctorName"] {
+  width: 100% !important;
+  min-height: 48px !important;
+  padding: 12px 15px !important;
+  border: 2px solid #ff783c !important;
+  border-radius: 8px !important;
+  background-color: #ffffff !important;
+  color: #333333 !important;
+  font-size: 15px !important;
+  cursor: pointer !important;
+}
+
+select[name="doctorName"]:focus {
+  border-color: #e85d20 !important;
+  box-shadow: 0 0 5px rgba(255, 120, 60, 0.4) !important;
+}
+
+select[name="doctorName"] option {
+  background-color: #ffffff !important;
+  color: #333333 !important;
+}
+
+/* INFO MESSAGE */
+
+.form-group small {
+  display: block;
+  color: #ff783c;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* BUTTON */
+
+.booking-form button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  background: #ff783c;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.booking-form button[type="submit"]:hover {
+  background: #e85d20;
+}
+
+.booking-form button[type="submit"]:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+}
+
+/* SUCCESS AND ERROR */
+
+.success-message {
+  color: #198754;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 18px;
+}
+
+.error-message {
+  color: #dc3545;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 18px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .booking-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .booking-page {
+    padding: 20px 12px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .booking-form {
+    padding: 20px;
+  }
+
+  .page-heading h1 {
+    font-size: 25px;
+  }
+}
+

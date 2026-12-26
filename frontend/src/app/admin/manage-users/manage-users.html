@@ -1,0 +1,177 @@
+
+<div class="manage-users">
+
+  <div class="page-header">
+    <div>
+      <h1>Manage Users</h1>
+      <p>Manage all registered Pet House users</p>
+    </div>
+
+    <button class="refresh-btn" (click)="loadUsers()">
+      ↻ Refresh Users
+    </button>
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="stats-container">
+
+    <div class="stat-card">
+      <div class="stat-icon">👥</div>
+      <div>
+        <h3>{{ users.length }}</h3>
+        <p>Total Users</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🟢</div>
+      <div>
+        <h3>{{ activeUsers }}</h3>
+        <p>Active Users</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🐾</div>
+      <div>
+        <h3>{{ users.length - activeUsers }}</h3>
+        <p>Inactive Users</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- USERS TABLE -->
+  <div class="users-section">
+
+    <div class="section-header">
+      <div>
+        <h2>Registered Users</h2>
+        <p>View and manage user accounts</p>
+      </div>
+
+      <input
+        type="text"
+        placeholder="🔍 Search by name or email..."
+        [(ngModel)]="searchText"
+        class="search-box">
+    </div>
+
+    <div class="table-responsive">
+
+      <table>
+        <thead>
+          <tr>
+            <th>SR.NO</th>
+            <th>USER NAME</th>
+            <th>EMAIL</th>
+            <th>PHONE</th>
+            <th>ROLE</th>
+            <th>STATUS</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let user of filteredUsers; let i = index">
+
+            <td>{{ i + 1 }}</td>
+
+            <td>
+              <div class="user-info">
+                <div class="user-avatar">
+                  {{ user.name?.charAt(0)?.toUpperCase() || 'U' }}
+                </div>
+                <strong>{{ user.name }}</strong>
+              </div>
+            </td>
+
+            <td>{{ user.email }}</td>
+
+            <td>{{ user.phone || 'N/A' }}</td>
+
+            <td>
+              <span class="role-badge">
+                {{ user.role || 'User' }}
+              </span>
+            </td>
+
+            <td>
+              <span class="status-badge"
+                [class.active]="user.status === 'Active'">
+                {{ user.status || 'Active' }}
+              </span>
+            </td>
+
+            <!-- ACTION BUTTONS -->
+            <td class="action-buttons">
+
+              <button
+                class="view-btn"
+                (click)="viewUser(user)">
+                👁 View
+              </button>
+
+              <button
+                class="delete-btn"
+                (click)="deleteUser(user._id)">
+                🗑 Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredUsers.length === 0">
+            <td colspan="7" class="no-data">
+              No users found!
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- VIEW USER POPUP -->
+  <div class="modal-overlay" *ngIf="selectedUser">
+
+    <div class="user-modal">
+
+      <div class="modal-header">
+        <h2>👤 User Details</h2>
+
+        <button class="close-btn" (click)="closeUser()">
+          ✕
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="modal-avatar">
+          {{ selectedUser.name?.charAt(0)?.toUpperCase() || 'U' }}
+        </div>
+
+        <h3>{{ selectedUser.name }}</h3>
+
+        <p><strong>Email:</strong> {{ selectedUser.email }}</p>
+
+        <p><strong>Phone:</strong> {{ selectedUser.phone || 'N/A' }}</p>
+
+        <p><strong>Role:</strong> {{ selectedUser.role || 'User' }}</p>
+
+        <p><strong>Status:</strong> {{ selectedUser.status || 'Active' }}</p>
+
+      </div>
+
+      <button class="close-modal-btn" (click)="closeUser()">
+        Close
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

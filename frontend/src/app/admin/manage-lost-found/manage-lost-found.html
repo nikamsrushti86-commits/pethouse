@@ -1,0 +1,226 @@
+
+<div class="lost-found-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <h1>🐾 Manage Lost & Found Pets</h1>
+      <p>Manage lost and found pet reports</p>
+    </div>
+
+    <button class="refresh-btn" (click)="loadReports()">
+      🔄 Refresh
+    </button>
+  </div>
+
+  <!-- SUCCESS AND ERROR MESSAGE -->
+  <div class="success-message" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="stats-container">
+
+    <div class="stats-card">
+      <h3>Total Reports</h3>
+      <h2>{{ totalReports }}</h2>
+      <span>📋 All Reports</span>
+    </div>
+
+    <div class="stats-card">
+      <h3>Lost Pets</h3>
+      <h2>{{ lostPets }}</h2>
+      <span>😢 Missing Pets</span>
+    </div>
+
+    <div class="stats-card">
+      <h3>Found Pets</h3>
+      <h2>{{ foundPets }}</h2>
+      <span>❤️ Found Pets</span>
+    </div>
+
+  </div>
+
+  <!-- REPORT TABLE -->
+  <div class="report-box">
+
+    <div class="search-box">
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        placeholder="🔍 Search pet name, contact name or location..."
+      />
+    </div>
+
+    <div *ngIf="loading" class="no-data">
+      Loading reports... Please wait.
+    </div>
+
+    <div class="table-responsive" *ngIf="!loading">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Sr.No</th>
+            <th>Pet Name</th>
+            <th>Pet Type</th>
+            <th>Contact Name</th>
+            <th>Phone</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let report of filteredReports; let i = index">
+
+            <td>{{ i + 1 }}</td>
+            <td>{{ report.petName }}</td>
+            <td>{{ report.petType || 'N/A' }}</td>
+            <td>{{ report.contactName }}</td>
+            <td>{{ report.phone || 'N/A' }}</td>
+            <td>{{ report.location || 'N/A' }}</td>
+
+            <td>
+              <span
+                class="status-badge"
+                [ngClass]="report.status?.toLowerCase()">
+                {{ report.status || 'Unknown' }}
+              </span>
+            </td>
+
+            <td>
+              {{ report.createdAt ? (report.createdAt | date:'dd/MM/yyyy') : 'N/A' }}
+            </td>
+
+            <!-- ACTION BUTTONS -->
+            <td class="action-buttons">
+
+              <button
+                class="view-btn"
+                (click)="viewReport(report)">
+                👁 View
+              </button>
+
+              <!-- MARK FOUND -->
+              <button
+                *ngIf="report.status?.toLowerCase() === 'lost'"
+                class="found-btn"
+                (click)="updateStatus(report, 'Found')">
+                ❤️ Mark Found
+              </button>
+
+              <!-- MARK LOST -->
+              <button
+                *ngIf="report.status?.toLowerCase() === 'found'"
+                class="lost-btn"
+                (click)="updateStatus(report, 'Lost')">
+                😢 Mark Lost
+              </button>
+
+              <button
+                class="delete-btn"
+                (click)="deleteReport(report._id)">
+                🗑 Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredReports.length === 0">
+            <td colspan="9" class="no-data">
+              No Lost & Found Reports Found 🐾
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- VIEW REPORT MODAL -->
+  <div class="modal-overlay" *ngIf="selectedReport">
+
+    <div class="report-modal">
+
+      <div class="modal-header">
+        <h2>🐾 Pet Report Details</h2>
+
+        <button class="close-btn" (click)="closeReport()">
+          ✖
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <img
+          *ngIf="selectedReport.image"
+          [src]="selectedReport.image"
+          alt="Pet Image"
+          class="pet-image"
+        />
+
+        <p>
+          <strong>Pet Name:</strong>
+          {{ selectedReport.petName }}
+        </p>
+
+        <p>
+          <strong>Pet Type:</strong>
+          {{ selectedReport.petType || 'N/A' }}
+        </p>
+
+        <p>
+          <strong>Breed:</strong>
+          {{ selectedReport.breed || 'N/A' }}
+        </p>
+
+        <p>
+          <strong>Contact Name:</strong>
+          {{ selectedReport.contactName }}
+        </p>
+
+        <p>
+          <strong>Phone:</strong>
+          {{ selectedReport.phone || 'N/A' }}
+        </p>
+
+        <p>
+          <strong>Location:</strong>
+          {{ selectedReport.location || 'N/A' }}
+        </p>
+
+        <p>
+          <strong>Status:</strong>
+          {{ selectedReport.status || 'Unknown' }}
+        </p>
+
+        <p><strong>Description:</strong></p>
+
+        <p class="description">
+          {{ selectedReport.description || 'No description available.' }}
+        </p>
+
+      </div>
+
+      <button class="close-modal-btn" (click)="closeReport()">
+        Close
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

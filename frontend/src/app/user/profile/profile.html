@@ -1,0 +1,267 @@
+
+<app-user-navbar></app-user-navbar>
+
+<div class="profile-container">
+
+  <!-- PAGE HEADER -->
+  <div class="profile-header">
+    <div>
+      <h1>👤 My Profile</h1>
+      <p>Manage your personal information and account details</p>
+    </div>
+  </div>
+
+  <!-- PROFILE CARD -->
+  <div class="profile-card">
+
+    <!-- LEFT PROFILE PANEL -->
+    <div class="profile-top">
+
+      <div class="profile-avatar">
+        👤
+      </div>
+
+      <div class="profile-info">
+        <h2>{{ profile.name || 'Pet Lover' }}</h2>
+
+        <p>{{ profile.email || 'No email available' }}</p>
+
+        <span class="profile-badge">
+          🐾 Pet House User
+        </span>
+      </div>
+
+    </div>
+
+    <!-- RIGHT FORM PANEL -->
+    <form #profileForm="ngForm" (ngSubmit)="saveProfile()">
+
+      <!-- PERSONAL INFORMATION -->
+      <div class="section-title">
+        <h3>📋 Personal Information</h3>
+        <p>Update your personal details</p>
+      </div>
+
+      <div class="form-grid">
+
+        <!-- NAME -->
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+
+          <input
+            type="text"
+            id="name"
+            name="name"
+            [(ngModel)]="profile.name"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+            minlength="3"
+            #nameField="ngModel"
+          />
+
+          <small class="validation-error"
+            *ngIf="nameField.invalid && nameField.touched">
+            Please enter your full name.
+          </small>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            [(ngModel)]="profile.email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            required
+            email
+            #emailField="ngModel"
+          />
+
+          <small class="validation-error"
+            *ngIf="emailField.invalid && emailField.touched">
+            Please enter a valid email address.
+          </small>
+        </div>
+
+        <!-- PHONE -->
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            [(ngModel)]="profile.phone"
+            placeholder="Enter 10 digit phone number"
+            autocomplete="tel"
+            maxlength="10"
+            minlength="10"
+            pattern="[0-9]{10}"
+            required
+            #phoneField="ngModel"
+          />
+
+          <small class="validation-error"
+            *ngIf="phoneField.invalid && phoneField.touched">
+            Enter a valid 10 digit phone number.
+          </small>
+        </div>
+
+        <!-- DOB -->
+        <div class="form-group">
+          <label for="dob">Date of Birth</label>
+
+          <input
+            type="date"
+            id="dob"
+            name="dob"
+            [(ngModel)]="profile.dob"
+            autocomplete="bday"
+          />
+        </div>
+
+        <!-- GENDER -->
+        <div class="form-group">
+          <label for="gender">Gender</label>
+
+          <select
+            id="gender"
+            name="gender"
+            [(ngModel)]="profile.gender"
+          >
+            <option value="">Select Gender</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <!-- CITY -->
+        <div class="form-group">
+          <label for="city">City</label>
+
+          <input
+            type="text"
+            id="city"
+            name="city"
+            [(ngModel)]="profile.city"
+            placeholder="Enter your city"
+            autocomplete="address-level2"
+          />
+        </div>
+
+      </div>
+
+      <!-- ADDRESS -->
+      <div class="form-group full-width">
+
+        <label for="address">Address</label>
+
+        <textarea
+          id="address"
+          name="address"
+          [(ngModel)]="profile.address"
+          placeholder="Enter your complete address"
+          rows="3"
+          autocomplete="street-address"
+        ></textarea>
+
+      </div>
+
+      <!-- PASSWORD SECTION -->
+      <div class="section-title password-title">
+
+        <h3>🔐 Change Password</h3>
+
+        <p>
+          Leave blank if you do not want to change your password
+        </p>
+
+      </div>
+
+      <div class="form-grid">
+
+        <!-- NEW PASSWORD -->
+        <div class="form-group">
+
+          <label for="password">New Password</label>
+
+          <input
+            type="password"
+            id="password"
+            name="password"
+            [(ngModel)]="profile.password"
+            placeholder="Enter new password"
+            autocomplete="new-password"
+            minlength="6"
+            #passwordField="ngModel"
+          />
+
+          <small class="validation-error"
+            *ngIf="passwordField.invalid && passwordField.touched">
+            Password must contain at least 6 characters.
+          </small>
+
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="form-group">
+
+          <label for="confirmPassword">Confirm Password</label>
+
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            [(ngModel)]="profile.confirmPassword"
+            placeholder="Confirm new password"
+            autocomplete="new-password"
+          />
+
+        </div>
+
+      </div>
+
+      <!-- MESSAGE -->
+      <div
+        class="message"
+        *ngIf="message"
+        [ngClass]="messageType"
+      >
+        {{ message }}
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="button-group">
+
+        <!-- CANCEL -->
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="cancelChanges()"
+        >
+          ❌ Cancel
+        </button>
+
+        <!-- SAVE -->
+        <button
+          type="submit"
+          class="save-btn"
+          [disabled]="profileForm.invalid || isLoading"
+        >
+          {{ isLoading ? '⏳ Saving...' : '💾 Save Changes' }}
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+<app-user-footer></app-user-footer>

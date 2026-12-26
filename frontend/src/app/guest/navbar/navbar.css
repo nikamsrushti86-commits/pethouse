@@ -1,0 +1,88 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 4%;
+  background: white;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #e87545;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #e87545;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.login,
+.signup {
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-weight: bold;
+}
+
+.login {
+  color: #e87545;
+  border: 1px solid #e87545;
+}
+
+.signup {
+  background: #e87545;
+  color: white;
+}
+
+.login:hover {
+  background: #fff1e8;
+}
+
+.signup:hover {
+  background: #c95b30;
+}
+
+@media(max-width: 900px) {
+
+  .navbar {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    justify-content: center;
+  }
+
+}

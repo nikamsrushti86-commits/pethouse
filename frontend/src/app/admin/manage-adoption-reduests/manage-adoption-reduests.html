@@ -1,0 +1,250 @@
+
+<div class="admin-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <h2>🐾 Manage Adoption Requests</h2>
+      <p>View and manage all pet adoption requests.</p>
+    </div>
+
+    <button
+      class="refresh-btn"
+      (click)="loadAdoptionRequests()"
+      [disabled]="loading">
+      ↻ Refresh
+    </button>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-container">
+
+    <div class="stat-card total">
+      <h3>{{ totalRequests }}</h3>
+      <p>Total Requests</p>
+    </div>
+
+    <div class="stat-card pending">
+      <h3>{{ pendingCount }}</h3>
+      <p>Pending Requests</p>
+    </div>
+
+    <div class="stat-card approved">
+      <h3>{{ approvedCount }}</h3>
+      <p>Approved Requests</p>
+    </div>
+
+    <div class="stat-card rejected">
+      <h3>{{ rejectedCount }}</h3>
+      <p>Rejected Requests</p>
+    </div>
+
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input
+      type="text"
+      placeholder="Search by user name, phone, pet or status..."
+      [(ngModel)]="searchText">
+  </div>
+
+  <!-- ERROR MESSAGE -->
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+
+    <button (click)="loadAdoptionRequests()">
+      Try Again
+    </button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-container">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Sr. No.</th>
+          <th>User Name</th>
+          <th>Phone</th>
+          <th>Pet Name</th>
+          <th>Request Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <!-- LOADING -->
+        <tr *ngIf="loading">
+          <td colspan="7" class="no-data">
+            ⏳ Loading adoption requests...
+          </td>
+        </tr>
+
+        <!-- ADOPTION REQUEST LIST -->
+        <ng-container *ngIf="!loading && !errorMessage">
+
+          <tr
+            *ngFor="let request of filteredRequests; let i = index">
+
+            <td>{{ i + 1 }}</td>
+
+            <td>{{ request.fullName }}</td>
+
+            <td>{{ request.phone }}</td>
+
+            <td>{{ getPetName(request) }}</td>
+
+            <td>
+              {{
+                request.createdAt
+                  ? (request.createdAt | date:'dd-MM-yyyy')
+                  : 'N/A'
+              }}
+            </td>
+
+            <td>
+              <span
+                class="status"
+                [ngClass]="(request.status || '').toLowerCase()">
+                {{ request.status }}
+              </span>
+            </td>
+
+            <td class="actions">
+
+              <button
+                class="view-btn"
+                (click)="viewRequest(request)">
+                View
+              </button>
+
+              <button
+                *ngIf="request.status === 'Pending'"
+                class="approve-btn"
+                (click)="updateStatus(request, 'Approved')">
+                Approve
+              </button>
+
+              <button
+                *ngIf="request.status === 'Pending'"
+                class="reject-btn"
+                (click)="updateStatus(request, 'Rejected')">
+                Reject
+              </button>
+
+            </td>
+
+          </tr>
+
+          <!-- NO DATA -->
+          <tr *ngIf="filteredRequests.length === 0">
+            <td colspan="7" class="no-data">
+              No adoption requests found.
+            </td>
+          </tr>
+
+        </ng-container>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+
+<!-- VIEW DETAILS POPUP -->
+<div
+  class="modal-overlay"
+  *ngIf="selectedRequest"
+  (click)="closeRequest()">
+
+  <div
+    class="modal"
+    (click)="$event.stopPropagation()">
+
+    <button
+      class="close-btn"
+      (click)="closeRequest()">
+      ×
+    </button>
+
+    <h2>Adoption Request Details 🐾</h2>
+
+    <div class="details">
+
+      <p>
+        <strong>User Name:</strong>
+        {{ selectedRequest.fullName }}
+      </p>
+
+      <p>
+        <strong>Phone:</strong>
+        {{ selectedRequest.phone }}
+      </p>
+
+      <p>
+        <strong>Email:</strong>
+        {{ selectedRequest.userId?.email || 'N/A' }}
+      </p>
+
+      <p>
+        <strong>Pet Name:</strong>
+        {{ getPetName(selectedRequest) }}
+      </p>
+
+      <p>
+        <strong>Pet Breed:</strong>
+        {{ getPetBreed(selectedRequest) }}
+      </p>
+
+      <p>
+        <strong>Address:</strong>
+        {{ selectedRequest.address }}
+      </p>
+
+      <p>
+        <strong>Reason:</strong>
+        {{ selectedRequest.reason }}
+      </p>
+
+      <p>
+        <strong>Status:</strong>
+
+        <span
+          class="status"
+          [ngClass]="(selectedRequest.status || '').toLowerCase()">
+          {{ selectedRequest.status }}
+        </span>
+
+      </p>
+
+    </div>
+
+    <!-- POPUP ACTIONS -->
+    <div
+      class="modal-actions"
+      *ngIf="selectedRequest.status === 'Pending'">
+
+      <button
+        class="approve-btn"
+        (click)="updateStatus(selectedRequest, 'Approved')">
+        Approve
+      </button>
+
+      <button
+        class="reject-btn"
+        (click)="updateStatus(selectedRequest, 'Rejected')">
+        Reject
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

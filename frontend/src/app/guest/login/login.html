@@ -1,0 +1,110 @@
+
+<app-guest-navbar></app-guest-navbar>
+<div class="login-container">
+
+  <div class="login-card">
+
+    <div class="login-left">
+
+      <div class="logo">🐾 Pet House</div>
+
+      <h1>Welcome Back!</h1>
+
+      <p>
+        Your furry friends are waiting for you.
+        Login and continue your pet care journey with us!
+      </p>
+
+
+      <div class="success-message" *ngIf="successMessage">
+  {{ successMessage }}
+</div>
+
+<div class="error-message" *ngIf="errorMessage">
+  {{ errorMessage }}
+</div>
+
+      <div class="pet-image">
+        <img
+          src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600"
+          alt="Cute Dog">
+      </div>
+
+      <h3>Love. Care. Adopt. ❤️</h3>
+
+    </div>
+
+    <div class="login-right">
+
+      <h2>Login to Your Account</h2>
+      <p class="subtitle">Please enter your details below</p>
+
+      <form (ngSubmit)="loginUser()">
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="Enter your email"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+
+          <div class="password-box">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              name="password"
+              [(ngModel)]="password"
+              placeholder="Enter your password"
+              required>
+
+            <span (click)="togglePassword()">
+              {{ showPassword ? '🙈' : '👁️' }}
+            </span>
+          </div>
+        </div>
+
+        <div class="login-options">
+
+          <label>
+            <input type="checkbox"
+              [(ngModel)]="rememberMe"
+              name="rememberMe">
+            Remember Me
+          </label>
+
+          <a routerLink="/guest/forgot-password">
+            Forgot Password?
+          </a>
+
+        </div>
+
+       <button
+  type="submit"
+  class="login-btn"
+  [disabled]="isLoading">
+
+  {{ isLoading ? 'Logging in...' : 'Login 🐾' }}
+
+</button>
+      </form>
+
+      <p class="register-link">
+        Don't have an account?
+        <a routerLink="/guest/register">Sign Up</a>
+      </p>
+
+      <a routerLink="/guest/home" class="back-home">
+        ← Back to Home
+      </a>
+
+    </div>
+
+  </div>
+
+</div>
+

@@ -1,0 +1,255 @@
+* {
+  box-sizing: border-box;
+}
+
+.admin-container {
+  padding: 25px;
+  background: #fffaf5;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.page-header h2 {
+  color: #e87520;
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.page-header p {
+  color: #777;
+  margin: 0;
+}
+
+.refresh-btn {
+  background: #e87520;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px #00000010;
+  border-left: 5px solid #e87520;
+}
+
+.stat-card h3 {
+  font-size: 28px;
+  margin: 0 0 8px;
+  color: #333;
+}
+
+.stat-card p {
+  margin: 0;
+  color: #777;
+}
+
+.pending {
+  border-left-color: #f0ad32;
+}
+
+.approved {
+  border-left-color: #28a745;
+}
+
+.rejected {
+  border-left-color: #dc3545;
+}
+
+.search-box {
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-box input:focus {
+  border-color: #e87520;
+}
+
+.table-container {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  overflow-x: auto;
+  box-shadow: 0 3px 12px #00000010;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+th {
+  background: #e87520;
+  color: white;
+  padding: 14px 12px;
+  text-align: left;
+}
+
+td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #eee;
+  color: #444;
+}
+
+tbody tr:hover {
+  background: #fff7f0;
+}
+
+.status {
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status.pending {
+  background: #fff0ce;
+  color: #a66b00;
+}
+
+.status.approved {
+  background: #d8f5df;
+  color: #168438;
+}
+
+.status.rejected {
+  background: #ffe0e0;
+  color: #c62828;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+.actions button,
+.modal-actions button {
+  border: none;
+  padding: 8px 11px;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  margin: 3px;
+}
+
+.view-btn {
+  background: #3498db;
+}
+
+.approve-btn {
+  background: #28a745;
+}
+
+.reject-btn {
+  background: #dc3545;
+}
+
+.no-data {
+  text-align: center;
+  padding: 25px;
+  color: #888;
+}
+
+/* MODAL */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: #00000080;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  padding: 28px;
+  border-radius: 12px;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal h2 {
+  color: #e87520;
+  margin: 0 25px 22px 0;
+}
+
+.close-btn {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #555;
+}
+
+.details p {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  color: #555;
+  overflow-wrap: anywhere;
+}
+
+.details strong {
+  color: #333;
+}
+
+.modal-actions {
+  margin-top: 20px;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .admin-container {
+    padding: 15px;
+  }
+
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header h2 {
+    font-size: 21px;
+  }
+}

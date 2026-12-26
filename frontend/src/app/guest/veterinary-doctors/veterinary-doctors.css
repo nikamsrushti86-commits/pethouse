@@ -1,0 +1,383 @@
+﻿
+/* =====================================
+   PET HOUSE - VETERINARY DOCTORS
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:host {
+  display: block;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Poppins only for Veterinary page content */
+.vet-hero,
+.vet-hero *,
+.doctors-section,
+.doctors-section *,
+.services-section,
+.services-section *,
+.footer,
+.footer * {
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #fffaf6;
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.vet-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 70px 8%;
+  gap: 40px;
+  background: linear-gradient(120deg, #fff0e8, #ffe3d5);
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.hero-content span {
+  color: #ff6b35;
+  font-weight: bold;
+}
+
+.hero-content h1 {
+  font-size: 45px;
+  margin: 20px 0;
+  color: #292929;
+}
+
+.hero-content h1 span {
+  color: #ff6b35;
+}
+
+.hero-content p {
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.hero-btn {
+  display: inline-block;
+  background: #ff6b35;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.hero-btn:hover {
+  background: #e65320;
+  transform: translateY(-3px);
+}
+
+.hero-image {
+  flex: 1;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 25px;
+}
+
+/* =====================================
+   SECTION TITLE
+===================================== */
+
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-title span {
+  color: #ff6b35;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.section-title h2 {
+  font-size: 32px;
+  margin: 12px 0;
+  color: #292929;
+}
+
+.section-title p {
+  color: #777;
+}
+
+/* =====================================
+   DOCTORS SECTION
+===================================== */
+
+.doctors-section {
+  padding: 70px 7%;
+}
+
+.search-box {
+  max-width: 550px;
+  margin: 0 auto 25px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 15px 20px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  outline: none;
+  font-size: 15px;
+  background: white;
+}
+
+.search-box input:focus {
+  border-color: #ff6b35;
+}
+
+.category-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.category-buttons button {
+  padding: 11px 22px;
+  border: 1px solid #ff6b35;
+  background: white;
+  color: #ff6b35;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.category-buttons button.active,
+.category-buttons button:hover {
+  background: #ff6b35;
+  color: white;
+}
+
+/* =====================================
+   DOCTOR GRID
+===================================== */
+
+.doctor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.doctor-card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.doctor-card:hover {
+  transform: translateY(-7px);
+}
+
+.doctor-image {
+  position: relative;
+}
+
+.doctor-image img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.available-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #20a66a;
+  color: white;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.doctor-info {
+  padding: 22px;
+}
+
+.doctor-category {
+  color: #ff6b35;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.doctor-info h3 {
+  margin: 10px 0;
+  color: #292929;
+}
+
+.specialization {
+  color: #ff6b35;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.doctor-info p {
+  line-height: 1.6;
+  color: #666;
+  font-size: 14px;
+}
+
+.doctor-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+  color: #555;
+  font-size: 13px;
+}
+
+.book-btn {
+  width: 100%;
+  padding: 13px;
+  background: #ff6b35;
+  border: none;
+  color: white;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.book-btn:hover {
+  background: #e65320;
+}
+
+.no-doctors {
+  text-align: center;
+  padding: 30px;
+  color: #777;
+}
+
+/* =====================================
+   SERVICES SECTION
+===================================== */
+
+.services-section {
+  padding: 70px 7%;
+  background: #fff0e8;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.service-card {
+  background: white;
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  transition: 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+}
+
+.service-card div {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  margin-bottom: 12px;
+  color: #ff6b35;
+}
+
+.service-card p {
+  color: #777;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer {
+  background: #292929;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+.footer h2 {
+  color: #ff8b5e;
+  margin-bottom: 12px;
+}
+
+.footer p {
+  margin: 8px 0;
+  color: #ddd;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1000px) {
+  .doctor-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .vet-hero {
+    flex-direction: column;
+    padding: 45px 6%;
+    text-align: center;
+  }
+
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .hero-image {
+    width: 100%;
+  }
+
+  .doctor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doctors-section,
+  .services-section {
+    padding: 45px 6%;
+  }
+}

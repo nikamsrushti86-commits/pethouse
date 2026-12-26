@@ -1,0 +1,205 @@
+
+<div class="manage-products-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <h2>🛍️ Manage Products</h2>
+      <p>Add, search and manage Pet Shop products</p>
+    </div>
+  </div>
+
+  <!-- SUCCESS MESSAGE -->
+  <div class="success-message" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <!-- ERROR MESSAGE -->
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- ADD PRODUCT FORM -->
+  <div class="product-form-card">
+
+    <h3>➕ Add New Product</h3>
+
+    <form #productForm="ngForm" (ngSubmit)="addProduct()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Product Name</label>
+          <input
+            type="text"
+            name="name"
+            [(ngModel)]="newProduct.name"
+            placeholder="Enter product name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select
+            name="category"
+            [(ngModel)]="newProduct.category"
+            required>
+            <option value="Food">Food</option>
+            <option value="Grooming">Grooming</option>
+            <option value="Toys">Toys</option>
+            <option value="Accessories">Accessories</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Price (₹)</label>
+          <input
+            type="number"
+            name="price"
+            [(ngModel)]="newProduct.price"
+            placeholder="Enter price"
+            min="1"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Product Image URL</label>
+          <input
+            type="text"
+            name="image"
+            [(ngModel)]="newProduct.image"
+            placeholder="Enter image URL or path"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Rating</label>
+          <input
+            type="number"
+            name="rating"
+            [(ngModel)]="newProduct.rating"
+            min="1"
+            max="5"
+            step="0.1"
+            required>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Product Description</label>
+          <textarea
+            name="description"
+            [(ngModel)]="newProduct.description"
+            placeholder="Enter product description"
+            rows="3"
+            required></textarea>
+        </div>
+
+      </div>
+
+      <button type="submit" class="add-btn">
+        ➕ Add Product
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      placeholder="🔍 Search products by name or category...">
+  </div>
+
+  <!-- PRODUCT COUNT -->
+  <div class="product-count">
+    <h3>📦 Products List</h3>
+    <span>Total Products: {{ products.length }}</span>
+  </div>
+
+  <!-- PRODUCT TABLE -->
+  <div class="products-table-container">
+
+    <table class="products-table">
+
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Product Name</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Price</th>
+          <th>Rating</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let product of filteredProducts">
+
+          <!-- IMAGE -->
+          <td>
+            <img
+              class="table-product-image"
+              [src]="product.image"
+              [alt]="product.name">
+          </td>
+
+          <!-- NAME -->
+          <td class="product-name">
+            {{ product.name }}
+          </td>
+
+          <!-- CATEGORY -->
+          <td>
+            <span class="category">
+              {{ product.category }}
+            </span>
+          </td>
+
+          <!-- DESCRIPTION -->
+          <td class="product-description">
+            {{ product.description }}
+          </td>
+
+          <!-- PRICE -->
+          <td class="price">
+            ₹{{ product.price }}
+          </td>
+
+          <!-- RATING -->
+          <td class="rating">
+            ⭐ {{ product.rating }}
+          </td>
+
+          <!-- DELETE -->
+          <td>
+            <button
+              type="button"
+              class="delete-btn"
+              (click)="deleteProduct(product._id)">
+              🗑️ Delete
+            </button>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <!-- EMPTY MESSAGE -->
+  <div
+    class="empty-message"
+    *ngIf="!loading && filteredProducts.length === 0">
+
+    <h3>📭 No Products Found</h3>
+    <p>Add a new product to display it here.</p>
+
+  </div>
+
+</div>

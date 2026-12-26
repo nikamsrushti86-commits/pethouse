@@ -1,0 +1,244 @@
+
+<app-user-navbar></app-user-navbar>
+
+<!-- HERO SECTION -->
+<section class="adopt-hero">
+
+  <div class="hero-content">
+
+    <span class="tag">🐾 GIVE LOVE, GET LOVE</span>
+
+    <h1>Adopt Your New Best Friend! ❤️</h1>
+
+    <p>
+      Every pet deserves a loving family.
+      Complete our adoption application and
+      take the first step towards a beautiful friendship.
+    </p>
+
+    <a routerLink="/user/view-pets-gallery" class="hero-btn">
+      Explore Pets 🐶
+    </a>
+
+  </div>
+
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=700"
+      alt="Adorable dog">
+  </div>
+
+</section>
+
+<!-- ADOPTION FORM SECTION -->
+<section class="form-section">
+
+  <div class="section-heading">
+
+    <span>❤️ PET ADOPTION APPLICATION</span>
+
+    <h2>Find Your Forever Friend</h2>
+
+    <p>
+      Please fill in the details below to submit your adoption request.
+    </p>
+
+  </div>
+
+  <div class="form-card">
+
+    <form #adoptForm="ngForm"
+          (ngSubmit)="submitApplication()">
+
+      <!-- SUCCESS MESSAGE -->
+      <div class="success-message" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+
+      <!-- ERROR MESSAGE -->
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <!-- PERSONAL INFORMATION -->
+      <h3>👤 Personal Information</h3>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Full Name *</label>
+
+          <input
+            type="text"
+            name="fullName"
+            [(ngModel)]="adoption.fullName"
+            placeholder="Enter your full name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address *</label>
+
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="adoption.email"
+            placeholder="Enter your email"
+            required
+            email>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number *</label>
+
+          <input
+            type="tel"
+            name="phone"
+            [(ngModel)]="adoption.phone"
+            placeholder="Enter phone number"
+            required
+            pattern="[0-9]{10}"
+            maxlength="10">
+        </div>
+
+        <div class="form-group">
+          <label>City *</label>
+
+          <input
+            type="text"
+            name="city"
+            [(ngModel)]="adoption.city"
+            placeholder="Enter your city"
+            required>
+        </div>
+
+      </div>
+
+      <!-- ADDRESS DETAILS -->
+      <h3>📍 Address Details</h3>
+
+      <div class="form-group">
+
+        <label>Full Address *</label>
+
+        <textarea
+          name="address"
+          [(ngModel)]="adoption.address"
+          rows="3"
+          placeholder="Enter your complete address"
+          required>
+        </textarea>
+
+      </div>
+
+      <!-- PET INFORMATION -->
+      <h3>🐶 Pet Information</h3>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+
+          <label>Selected Pet Name *</label>
+
+          <input
+            type="text"
+            name="petName"
+            [(ngModel)]="adoption.petName"
+            placeholder="Loading pet name..."
+            readonly
+            required>
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Pet Category *</label>
+
+          <input
+            type="text"
+            name="petCategory"
+            [(ngModel)]="adoption.petCategory"
+            placeholder="Loading category..."
+            readonly
+            required>
+
+        </div>
+
+      </div>
+
+      <!-- ADOPTION EXPERIENCE -->
+      <h3>🏡 Adoption Experience</h3>
+
+      <div class="form-group">
+
+        <label>Do you have previous pet experience? *</label>
+
+        <select
+          name="experience"
+          [(ngModel)]="adoption.experience"
+          required>
+
+          <option value="">Select Option</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+
+        </select>
+
+      </div>
+
+      <!-- ADOPTION REASON -->
+      <div class="form-group">
+
+        <label>Why do you want to adopt this pet? *</label>
+
+        <textarea
+          name="reason"
+          [(ngModel)]="adoption.reason"
+          rows="5"
+          placeholder="Tell us why you want to adopt this pet..."
+          required>
+        </textarea>
+
+      </div>
+
+      <!-- SUBMIT AND RESET -->
+      <div class="submit-area">
+
+        <button
+          type="submit"
+          [disabled]="submitting">
+
+          {{ submitting ? 'Submitting...' : 'Submit Application ❤️' }}
+
+        </button>
+
+        <button
+          type="button"
+          class="reset-btn"
+          (click)="resetForm()">
+
+          Reset Form
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</section>
+
+<!-- BOTTOM BANNER -->
+<section class="adoption-banner">
+
+  <h2>Adoption Is An Act Of Love! 🐾</h2>
+
+  <p>
+    You are not just adopting a pet.
+    You are giving a beautiful life a second chance.
+  </p>
+
+</section>
+
+<app-user-footer></app-user-footer>

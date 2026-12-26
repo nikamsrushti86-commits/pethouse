@@ -1,0 +1,157 @@
+
+<app-guest-navbar></app-guest-navbar>
+
+<!-- HERO SECTION -->
+<section class="shop-hero">
+
+  <div class="hero-content">
+
+    <span>🐾 EVERYTHING YOUR PET NEEDS</span>
+
+    <h1>
+      Welcome To Our<br>
+      <span>Pet Shop ❤️</span>
+    </h1>
+
+    <p>
+      Discover quality pet food, toys, accessories
+      and grooming products to keep your lovely
+      companions happy and healthy.
+    </p>
+
+    <p class="hero-text">
+  🛒 Explore Our Pet Products
+</p>
+
+  </div>
+
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=900"
+      alt="Happy pets">
+  </div>
+
+</section>
+
+<!-- SHOP FEATURES -->
+<section class="shop-features">
+
+  <div class="feature-card">
+    <span>🚚</span>
+    <h3>Easy Shopping</h3>
+    <p>Simple and convenient shopping experience.</p>
+  </div>
+
+  <div class="feature-card">
+    <span>🐾</span>
+    <h3>Quality Products</h3>
+    <p>Products selected for your pets' needs.</p>
+  </div>
+
+  <div class="feature-card">
+    <span>❤️</span>
+    <h3>Pet Friendly</h3>
+    <p>Everything for your lovely companions.</p>
+  </div>
+
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="products-section" id="products">
+
+  <!-- SECTION TITLE -->
+  <div class="section-title">
+
+    <span>OUR PET COLLECTION</span>
+
+    <h2>Shop Pet Products 🐾</h2>
+
+    <p>Find everything your pet needs in one place.</p>
+
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+
+    <input
+      type="text"
+      placeholder="Search pet products..."
+      [(ngModel)]="searchText">
+
+  </div>
+
+  <!-- CATEGORY FILTER -->
+  <div class="category-buttons">
+
+    <button
+      type="button"
+      *ngFor="let category of categories"
+      [class.active]="selectedCategory === category"
+      (click)="filterProducts(category)">
+
+      {{ category }}
+
+    </button>
+
+  </div>
+
+  <!-- PRODUCT GRID -->
+  <div class="product-grid">
+
+    <div
+      class="product-card"
+      *ngFor="let product of filteredProducts; trackBy: trackByProductId">
+
+      <!-- PRODUCT IMAGE -->
+      <div class="product-image">
+
+        <img
+          [src]="product.image"
+          [alt]="product.name"
+          loading="lazy">
+
+        <span class="product-badge">
+          {{ product.category }}
+        </span>
+
+      </div>
+
+      <!-- PRODUCT INFO -->
+      <div class="product-info">
+
+        <h3>{{ product.name }}</h3>
+
+        <p>{{ product.description }}</p>
+
+        <div class="rating">
+          ⭐ {{ product.rating }}/5
+        </div>
+
+        <!-- PRODUCT PRICE -->
+        <div class="product-bottom">
+
+          <h3>₹{{ product.price }}</h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ERROR MESSAGE -->
+  <div
+    class="error-message"
+    *ngIf="errorMessage">
+
+    <h3>⚠️ Unable To Load Products</h3>
+
+    <p>{{ errorMessage }}</p>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<app-guest-footer></app-guest-footer>

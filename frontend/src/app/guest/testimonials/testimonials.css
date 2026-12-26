@@ -1,0 +1,635 @@
+
+/* ================= MAIN PAGE ================= */
+
+.testimonial-page {
+  background: #fffaf5;
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  width: 100%;
+  overflow: hidden;
+}
+
+
+/* ================= HERO SECTION ================= */
+
+.testimonial-hero {
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  padding: 60px 9%;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(42, 26, 18, 0.88),
+      rgba(42, 26, 18, 0.2)
+    ),
+    url('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=1600')
+    center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 650px;
+  color: white;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: #ffdfbd;
+  color: #874a2b;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hero-content h1 {
+  font-size: 46px;
+  line-height: 1.2;
+  margin: 25px 0 15px;
+  font-weight: 700;
+}
+
+.hero-content h1 span {
+  color: #ffb477;
+}
+
+.hero-content p {
+  line-height: 1.8;
+  color: #f4e9e1;
+  margin-bottom: 28px;
+  font-size: 16px;
+}
+
+
+/* ================= HERO BUTTON ================= */
+
+.hero-btn {
+  display: inline-block;
+  background: #e98243;
+  color: white;
+  padding: 14px 27px;
+  border: 2px solid #e98243;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero-btn:hover {
+  background: #bf612e;
+  border-color: #bf612e;
+  transform: translateY(-3px);
+}
+
+
+/* ================= INTRO SECTION ================= */
+
+.intro-section {
+  text-align: center;
+  padding: 55px 20px 35px;
+}
+
+.small-heading {
+  color: #e98243;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.intro-section h2 {
+  color: #713d27;
+  font-size: 31px;
+  margin: 12px 0;
+}
+
+.intro-section p {
+  color: #777;
+  font-size: 14px;
+}
+
+
+/* ================= RATING SECTION ================= */
+
+.rating-section {
+  max-width: 900px;
+  margin: 10px auto 60px;
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 40px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+}
+
+.rating-box {
+  text-align: center;
+  min-width: 180px;
+}
+
+.rating-box h2 {
+  font-size: 52px;
+  color: #78452e;
+  margin: 0;
+}
+
+.rating-box h2 span {
+  font-size: 20px;
+  color: #999;
+}
+
+.stars,
+.review-stars {
+  color: #ffb52e;
+  letter-spacing: 3px;
+}
+
+.rating-box p {
+  font-size: 12px;
+  color: #888;
+  margin-top: 10px;
+}
+
+.rating-info {
+  width: 55%;
+}
+
+.rating-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  font-size: 12px;
+  color: #777;
+}
+
+.progress {
+  height: 9px;
+  background: #eee;
+  flex: 1;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #e99a55;
+  border-radius: 10px;
+}
+
+.fill-5 {
+  width: 90%;
+}
+
+.fill-4 {
+  width: 7%;
+}
+
+.fill-3 {
+  width: 2%;
+}
+
+.fill-2 {
+  width: 1%;
+}
+
+
+/* ================= REVIEWS SECTION ================= */
+
+.reviews-section {
+  padding: 55px 8% 75px;
+  background: #fffaf5;
+  scroll-margin-top: 25px;
+}
+
+.reviews-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+/* ================= SECTION HEADING ================= */
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-tag {
+  display: inline-block;
+  color: #e98243;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.section-heading h2 {
+  color: #713d27;
+  font-size: 31px;
+  margin: 12px 0;
+  font-weight: 700;
+}
+
+.section-heading h2 span {
+  color: #e98243;
+}
+
+.section-heading p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+
+/* ================= REVIEWS GRID ================= */
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  align-items: stretch;
+}
+
+
+/* ================= TESTIMONIAL CARD ================= */
+
+.testimonial-card {
+  background: white;
+  padding: 27px;
+  border-radius: 17px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+  border: 1px solid #f4e9e0;
+  position: relative;
+  transition: 0.3s;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  border-color: #ffcfad;
+}
+
+
+/* ================= QUOTE ICON ================= */
+
+.quote-icon {
+  font-size: 50px;
+  color: #f5dfcd;
+  font-family: Georgia, serif;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+
+/* ================= RATING STARS ================= */
+
+.rating {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 15px;
+}
+
+.rating span {
+  color: #ddd;
+  font-size: 19px;
+}
+
+.rating span.active {
+  color: #ffb52e;
+}
+
+
+/* ================= REVIEW MESSAGE ================= */
+
+.review-message {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0 0 20px;
+  min-height: 50px;
+  word-break: break-word;
+}
+
+
+/* ================= USER DETAILS ================= */
+
+.review-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.user-avatar {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  border-radius: 50%;
+  background: #ffe1c6;
+  color: #713d27;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-info h3 {
+  font-size: 15px;
+  color: #713d27;
+  margin: 0 0 5px;
+  font-weight: 600;
+}
+
+.user-info span {
+  color: #999;
+  font-size: 12px;
+}
+
+
+/* ================= REVIEW DATE ================= */
+
+.review-date {
+  margin-top: 15px;
+  font-size: 12px;
+  color: #c46d3c;
+  font-weight: 600;
+}
+
+
+/* ================= LOADING MESSAGE ================= */
+
+.loading-message {
+  text-align: center;
+  padding: 30px;
+  color: #e98243;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+
+/* ================= ERROR MESSAGE ================= */
+
+.error-message {
+  text-align: center;
+  color: #d9534f;
+  padding: 25px;
+  font-size: 15px;
+}
+
+.error-message button {
+  display: inline-block;
+  background: #e98243;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.error-message button:hover {
+  background: #bf612e;
+}
+
+
+/* ================= NO REVIEWS ================= */
+
+.no-reviews {
+  text-align: center;
+  background: white;
+  padding: 40px 20px;
+  border-radius: 17px;
+  border: 1px solid #f4e9e0;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.no-reviews-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.no-reviews h3 {
+  color: #713d27;
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+
+.no-reviews p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+/* ================= FEEDBACK SECTION ================= */
+
+.feedback-section {
+  background: #78452e;
+  padding: 65px 20px;
+  text-align: center;
+  color: white;
+}
+
+.feedback-content > span {
+  color: #ffc18b;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.feedback-content h2 {
+  font-size: 31px;
+  margin: 15px 0;
+}
+
+.feedback-content p {
+  color: #f2dfd3;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.feedback-content a {
+  display: inline-block;
+  background: #ffb477;
+  color: #713d27;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.feedback-content a:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+
+/* ================= SHARE REVIEW ================= */
+
+.share-review {
+  text-align: center;
+  margin-top: 50px;
+  padding: 40px 25px;
+  background: #fff0e3;
+  border-radius: 18px;
+  border: 1px solid #f4dfcd;
+}
+
+.share-review h3 {
+  color: #713d27;
+  font-size: 27px;
+  margin: 0 0 12px;
+}
+
+.share-review p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.share-btn {
+  display: inline-block;
+  background: #e98243;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.share-btn:hover {
+  background: #bf612e;
+  transform: translateY(-3px);
+}
+
+
+/* ================= BOTTOM BANNER ================= */
+
+.bottom-banner {
+  text-align: center;
+  padding: 35px 15px;
+  background: #fff0e3;
+}
+
+.bottom-banner h2 {
+  color: #713d27;
+  font-size: 22px;
+  margin: 0;
+}
+
+.bottom-banner p {
+  color: #888;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+
+/* ================= SMOOTH SCROLL ================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 992px) {
+
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rating-section {
+    margin: 10px 5% 50px;
+  }
+
+  .hero-content h1 {
+    font-size: 38px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .testimonial-hero {
+    min-height: 370px;
+    padding: 40px 6%;
+  }
+
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+  }
+
+  .intro-section h2 {
+    font-size: 24px;
+  }
+
+  .rating-section {
+    flex-direction: column;
+    padding: 25px 15px;
+    gap: 25px;
+  }
+
+  .rating-info {
+    width: 100%;
+  }
+
+  .reviews-section {
+    padding: 40px 6% 55px;
+  }
+
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-card {
+    padding: 22px;
+  }
+
+  .section-heading h2 {
+    font-size: 25px;
+  }
+
+  .section-heading p {
+    font-size: 13px;
+  }
+
+  .feedback-content h2 {
+    font-size: 24px;
+  }
+
+  .share-review h3 {
+    font-size: 22px;
+  }
+
+  .bottom-banner h2 {
+    font-size: 18px;
+  }
+
+}

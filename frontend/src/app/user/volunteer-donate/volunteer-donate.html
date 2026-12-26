@@ -1,0 +1,229 @@
+<app-user-navbar></app-user-navbar>
+
+<div class="volunteer-page">
+
+  <div class="page-heading">
+    <h1>🐾 Volunteer &amp; Donate ❤️</h1>
+    <p>Be the reason behind a pet's happy life!</p>
+  </div>
+
+  <div class="hero-section">
+    <div class="hero-text">
+      <h2>Give Love. Save Lives. Make a Difference!</h2>
+      <p>
+        Every small act of kindness can change an animal's life.
+        Join our mission to protect, feed and care for homeless pets.
+      </p>
+      <a href="#volunteer-form" class="hero-btn">
+        Join Our Mission 🐶
+      </a>
+    </div>
+
+    <div class="hero-image">
+      <span>🐾 🐶 🐱</span>
+      <h3>Be Their Hero! ❤️</h3>
+    </div>
+  </div>
+
+  <div class="impact-section">
+    <div class="impact-card">
+      <div class="impact-icon">❤️</div>
+      <h3>Show Love</h3>
+      <p>Give care and affection to animals in need.</p>
+    </div>
+
+    <div class="impact-card">
+      <div class="impact-icon">🍖</div>
+      <h3>Provide Food</h3>
+      <p>Help provide food and clean water for pets.</p>
+    </div>
+
+    <div class="impact-card">
+      <div class="impact-icon">🏥</div>
+      <h3>Support Medical Care</h3>
+      <p>Help animals receive essential medical treatment.</p>
+    </div>
+  </div>
+
+  <div class="forms-container">
+
+    <!-- VOLUNTEER FORM -->
+    <div class="form-card" id="volunteer-form">
+      <h2>🐾 Become a Volunteer</h2>
+      <p class="form-subtitle">Join our team and help animals.</p>
+
+      <form #volunteerForm="ngForm"
+            (ngSubmit)="submitVolunteer()"
+            novalidate>
+
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" name="volunteerName"
+            [(ngModel)]="volunteer.fullName"
+            placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" name="volunteerEmail"
+            [(ngModel)]="volunteer.email"
+            placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" name="volunteerPhone"
+            [(ngModel)]="volunteer.phone"
+            placeholder="Enter 10 digit number"
+            maxlength="10" required>
+        </div>
+
+        <div class="form-group">
+          <label>Area of Interest *</label>
+          <select name="interest"
+            [(ngModel)]="volunteer.activity" required>
+            <option value="">Select Your Interest</option>
+            <option value="Animal Feeding">Animal Feeding</option>
+            <option value="Pet Care">Pet Care</option>
+            <option value="Animal Rescue">Animal Rescue</option>
+            <option value="Adoption Support">Adoption Support</option>
+            <option value="Medical Assistance">Medical Assistance</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Availability *</label>
+          <select name="availability"
+            [(ngModel)]="volunteer.availability" required>
+            <option value="">Select Availability</option>
+            <option value="Morning">Morning</option>
+            <option value="Afternoon">Afternoon</option>
+            <option value="Evening">Evening</option>
+            <option value="Weekends">Weekends</option>
+            <option value="Anytime">Anytime</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Why do you want to volunteer?</label>
+          <textarea name="volunteerMessage"
+            [(ngModel)]="volunteer.message"
+            rows="3"
+            placeholder="Write your message..."></textarea>
+        </div>
+
+        <p class="error-message" *ngIf="volunteerError">
+          {{ volunteerError }}
+        </p>
+
+        <p class="success-message" *ngIf="volunteerSuccess">
+          {{ volunteerSuccess }}
+        </p>
+
+        <button type="submit" class="submit-btn">
+          {{ loadingVolunteer ? 'Submitting...' : 'Submit Volunteer Form ❤️' }}
+        </button>
+      </form>
+    </div>
+
+    <!-- DONATION FORM -->
+    <div class="form-card donation-card">
+      <h2>❤️ Make a Donation</h2>
+      <p class="form-subtitle">Your kindness can save lives.</p>
+
+      <form #donationForm="ngForm"
+            (ngSubmit)="submitDonation()"
+            novalidate>
+
+        <div class="form-group">
+          <label>Donor Name *</label>
+          <input type="text" name="donorName"
+            [(ngModel)]="donation.donorName"
+            placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" name="donorEmail"
+            [(ngModel)]="donation.email"
+            placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" name="donorPhone"
+            [(ngModel)]="donation.phone"
+            placeholder="Enter 10 digit number"
+            maxlength="10" required>
+        </div>
+
+        <div class="form-group">
+          <label>Select Donation Amount *</label>
+
+          <div class="amount-options">
+            <label class="amount-option">
+              <input type="radio" name="amount"
+                [(ngModel)]="donation.amount" value="100"> ₹100
+            </label>
+
+            <label class="amount-option">
+              <input type="radio" name="amount"
+                [(ngModel)]="donation.amount" value="500"> ₹500
+            </label>
+
+            <label class="amount-option">
+              <input type="radio" name="amount"
+                [(ngModel)]="donation.amount" value="1000"> ₹1000
+            </label>
+
+            <label class="amount-option">
+              <input type="radio" name="amount"
+                [(ngModel)]="donation.amount" value="2000"> ₹2000
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Donation Purpose *</label>
+          <select name="purpose"
+            [(ngModel)]="donation.purpose" required>
+            <option value="">Select Purpose</option>
+            <option value="Food for Animals">Food for Animals</option>
+            <option value="Medical Treatment">Medical Treatment</option>
+            <option value="Shelter Support">Shelter Support</option>
+            <option value="Rescue Activities">Rescue Activities</option>
+            <option value="General Donation">General Donation</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Message (Optional)</label>
+          <textarea name="donationMessage"
+            [(ngModel)]="donation.message"
+            rows="3"
+            placeholder="Write your message..."></textarea>
+        </div>
+
+        <p class="error-message" *ngIf="donationError">
+          {{ donationError }}
+        </p>
+
+        <p class="success-message" *ngIf="donationSuccess">
+          {{ donationSuccess }}
+        </p>
+
+        <button type="submit" class="submit-btn">
+          {{ loadingDonation ? 'Submitting...' : 'Submit Donation Details 💝' }}
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <h2>🐾 Thank You for Supporting Animals! ❤️</h2>
+    <p>Together, we can create a better world for every animal.</p>
+  </div>
+
+</div>
+<app-user-footer></app-user-footer>

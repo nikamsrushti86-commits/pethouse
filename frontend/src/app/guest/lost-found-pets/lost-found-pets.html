@@ -1,0 +1,373 @@
+
+<app-guest-navbar></app-guest-navbar>
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="lost-hero">
+
+  <div class="hero-content">
+
+    <span>🐾 EVERY PET DESERVES TO BE HOME</span>
+
+    <h1>
+      Lost & Found<br>
+      <span>Pets ❤️</span>
+    </h1>
+
+    <p>
+      Help missing pets find their way back home.
+      Report lost pets, share found pets and bring
+      happy families together.
+    </p>
+
+    <div class="hero-buttons">
+<a
+  href="javascript:void(0)"
+  class="hero-btn"
+  (click)="scrollToReports()">
+  Find Pets 🔍
+</a>
+      <button
+        class="report-btn"
+        (click)="openReportForm('Lost')">
+        Report Lost Pet
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="hero-image">
+
+    <img
+      src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=900"
+      alt="Happy dog">
+
+  </div>
+
+</section>
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="stats-section">
+
+  <div class="stat-card">
+    <span>🐕</span>
+    <h2>{{ lostCount }}</h2>
+    <p>Lost Pets</p>
+  </div>
+
+  <div class="stat-card">
+    <span>🐾</span>
+    <h2>{{ foundCount }}</h2>
+    <p>Found Pets</p>
+  </div>
+
+  <div class="stat-card">
+    <span>❤️</span>
+    <h2>{{ pets.length }}</h2>
+    <p>Total Reports</p>
+  </div>
+
+</section>
+
+<!-- ================= PET REPORTS ================= -->
+
+<section class="reports-section" id="pet-reports">
+
+  <div class="section-title">
+
+    <span>HELP THEM FIND THEIR WAY HOME</span>
+
+    <h2>Lost & Found Pet Reports</h2>
+
+    <p>
+      Browse missing and found pets in your area.
+      Every little effort makes a difference.
+    </p>
+
+  </div>
+
+  <!-- REPORT BUTTONS -->
+
+  <div class="report-buttons">
+
+    <button
+      class="lost-report-btn"
+      (click)="openReportForm('Lost')">
+      + Report Lost Pet
+    </button>
+
+    <button
+      class="found-report-btn"
+      (click)="openReportForm('Found')">
+      + Report Found Pet
+    </button>
+
+  </div>
+
+  <!-- SEARCH -->
+
+  <div class="search-box">
+
+    <input
+      type="text"
+      placeholder="Search by pet name, breed or location..."
+      [(ngModel)]="searchText">
+
+  </div>
+
+  <!-- STATUS FILTER -->
+
+  <div class="status-buttons">
+
+    <button
+      [class.active]="selectedStatus === 'All'"
+      (click)="filterStatus('All')">
+      All Pets
+    </button>
+
+    <button
+      [class.active]="selectedStatus === 'Lost'"
+      (click)="filterStatus('Lost')">
+      Lost Pets
+    </button>
+
+    <button
+      [class.active]="selectedStatus === 'Found'"
+      (click)="filterStatus('Found')">
+      Found Pets
+    </button>
+
+  </div>
+
+  <!-- CATEGORY FILTER -->
+
+  <div class="category-buttons">
+
+    <button
+      *ngFor="let category of categories"
+      [class.active]="selectedCategory === category"
+      (click)="filterCategory(category)">
+      {{ category }}
+    </button>
+
+  </div>
+
+  <!-- PET GRID -->
+
+  <div class="pet-grid">
+
+    <div class="pet-card" *ngFor="let pet of filteredPets">
+
+      <div class="pet-image">
+
+        <img [src]="pet.image" [alt]="pet.name">
+
+        <span
+          class="status-badge"
+          [class.lost]="pet.status === 'Lost'"
+          [class.found]="pet.status === 'Found'">
+
+          {{ pet.status }}
+
+        </span>
+
+      </div>
+
+      <div class="pet-info">
+
+        <span class="pet-category">
+          {{ pet.category }}
+        </span>
+
+        <h3>{{ pet.name }}</h3>
+
+        <p class="breed">
+          <strong>Breed:</strong> {{ pet.breed }}
+        </p>
+
+        <p class="location">
+          📍 {{ pet.location }}
+        </p>
+
+        <p class="date">
+          📅 {{ pet.date }}
+        </p>
+
+        <p class="description">
+          {{ pet.description }}
+        </p>
+
+        <button
+          class="contact-btn"
+          (click)="contactOwner(pet)">
+
+          Contact Owner ❤️
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- NO PETS -->
+
+  <div class="no-pets" *ngIf="filteredPets.length === 0">
+
+    <h2>😔 No Pets Found</h2>
+
+    <p>Try another search or category.</p>
+
+  </div>
+
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section class="help-section">
+
+  <div class="section-title">
+
+    <span>TOGETHER WE CAN HELP</span>
+
+    <h2>How You Can Help</h2>
+
+    <p>Three simple steps to reunite pets with their families.</p>
+
+  </div>
+
+  <div class="help-grid">
+
+    <div class="help-card">
+      <span>📢</span>
+      <h3>01. Report a Pet</h3>
+      <p>Share details and pictures of lost or found pets.</p>
+    </div>
+
+    <div class="help-card">
+      <span>🔍</span>
+      <h3>02. Search & Share</h3>
+      <p>Explore reports and share information with others.</p>
+    </div>
+
+    <div class="help-card">
+      <span>🏡</span>
+      <h3>03. Reunite Families</h3>
+      <p>Connect with the pet's family and help them reunite.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= REPORT FORM ================= -->
+
+<div class="form-overlay" *ngIf="showForm">
+
+  <div class="report-form">
+
+    <button
+      class="close-btn"
+      (click)="closeReportForm()">
+      ✕
+    </button>
+
+    <h2>
+      {{ formType === 'Lost' ? '🐕 Report Lost Pet' : '🐾 Report Found Pet' }}
+    </h2>
+
+    <p>Enter the pet details below.</p>
+
+    <form (ngSubmit)="submitReport()">
+
+      <label>Pet Name *</label>
+
+      <input
+        type="text"
+        name="petName"
+        [(ngModel)]="petName"
+        placeholder="Enter pet name"
+        required>
+
+      <label>Pet Category *</label>
+
+      <select
+        name="petCategory"
+        [(ngModel)]="petCategory"
+        required>
+
+        <option value="Dog">Dog</option>
+        <option value="Cat">Cat</option>
+        <option value="Rabbit">Rabbit</option>
+        <option value="Bird">Bird</option>
+
+      </select>
+
+      <label>Breed *</label>
+
+      <input
+        type="text"
+        name="petBreed"
+        [(ngModel)]="petBreed"
+        placeholder="Enter breed"
+        required>
+
+      <label>Location *</label>
+
+      <input
+        type="text"
+        name="petLocation"
+        [(ngModel)]="petLocation"
+        placeholder="Enter location"
+        required>
+
+      <label>Date *</label>
+
+      <input
+        type="date"
+        name="petDate"
+        [(ngModel)]="petDate"
+        required>
+
+      <label>Pet Image URL</label>
+
+      <input
+        type="url"
+        name="petImage"
+        [(ngModel)]="petImage"
+        placeholder="Paste image URL (optional)">
+
+      <label>Contact Number *</label>
+
+      <input
+        type="tel"
+        name="petContact"
+        [(ngModel)]="petContact"
+        placeholder="10 digit mobile number"
+        maxlength="10"
+        required>
+
+      <label>Description *</label>
+
+      <textarea
+        name="petDescription"
+        [(ngModel)]="petDescription"
+        placeholder="Describe the pet..."
+        rows="4"
+        required>
+      </textarea>
+
+      <button type="submit" class="submit-btn">
+        Submit Report ❤️
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<app-guest-footer></app-guest-footer>

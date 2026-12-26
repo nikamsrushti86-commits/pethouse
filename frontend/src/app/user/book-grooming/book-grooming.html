@@ -1,0 +1,177 @@
+
+<app-user-navbar></app-user-navbar>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>Book Grooming Appointment 🐶</h1>
+    <p>Give your lovely pet the care, comfort and style they deserve!</p>
+  </div>
+
+  <div class="hero-image">🐕 🛁 🐈</div>
+</section>
+
+<!-- GROOMING SERVICES -->
+<section class="services">
+  <h2>Our Grooming Services</h2>
+  <p class="subtitle">Choose the perfect care for your lovely pet.</p>
+
+  <div class="service-container">
+
+    <div class="service-card">
+      <div class="service-icon">🛁</div>
+      <h3>Bath & Cleaning</h3>
+      <p>Refreshing bath with pet-friendly shampoo.</p>
+      <h4>₹300 onwards</h4>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">✂️</div>
+      <h3>Hair Cutting</h3>
+      <p>Professional haircut and styling for your pet.</p>
+      <h4>₹400 onwards</h4>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">💅</div>
+      <h3>Nail Trimming</h3>
+      <p>Safe and gentle nail trimming service.</p>
+      <h4>₹150 onwards</h4>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🧼</div>
+      <h3>Full Grooming</h3>
+      <p>Complete cleaning, bathing and styling.</p>
+      <h4>₹700 onwards</h4>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section class="booking-section">
+  <div class="booking-card">
+
+    <h2>Book Your Appointment 🐾</h2>
+    <p>Fill in the details to schedule your pet's grooming.</p>
+
+    <form (ngSubmit)="bookGrooming()" #groomForm="ngForm">
+
+      <label>Owner Name</label>
+      <input
+        type="text"
+        name="ownerName"
+        [(ngModel)]="grooming.ownerName"
+        placeholder="Enter your name"
+        required
+      >
+
+      <label>Mobile Number</label>
+      <input
+        type="tel"
+        name="phone"
+        [(ngModel)]="grooming.phone"
+        placeholder="Enter mobile number"
+        pattern="[0-9]{10}"
+        required
+      >
+
+      <label>Email Address</label>
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="grooming.email"
+        placeholder="Enter email"
+        required
+      >
+
+      <label>Pet Name</label>
+      <input
+        type="text"
+        name="petName"
+        [(ngModel)]="grooming.petName"
+        placeholder="Enter pet name"
+        required
+      >
+
+      <label>Pet Type</label>
+      <select
+        name="petType"
+        [(ngModel)]="grooming.petType"
+        required
+      >
+        <option value="">Select Pet Type</option>
+        <option>Dog</option>
+        <option>Cat</option>
+        <option>Rabbit</option>
+        <option>Bird</option>
+        <option>Other</option>
+      </select>
+
+      <label>Grooming Service</label>
+      <select
+        name="service"
+        [(ngModel)]="grooming.service"
+        required
+      >
+        <option value="">Select Service</option>
+        <option>Bath & Cleaning</option>
+        <option>Hair Cutting</option>
+        <option>Nail Trimming</option>
+        <option>Full Grooming</option>
+      </select>
+
+      <label>Appointment Date</label>
+      <input
+        type="date"
+        name="date"
+        [(ngModel)]="grooming.date"
+        [min]="today"
+        required
+      >
+
+      <label>Appointment Time</label>
+      <select
+        name="time"
+        [(ngModel)]="grooming.time"
+        required
+      >
+        <option value="">Select Time</option>
+        <option>10:00 AM</option>
+        <option>11:00 AM</option>
+        <option>12:00 PM</option>
+        <option>02:00 PM</option>
+        <option>03:00 PM</option>
+        <option>04:00 PM</option>
+        <option>05:00 PM</option>
+      </select>
+
+      <label>Special Instructions</label>
+      <textarea
+        name="instructions"
+        [(ngModel)]="grooming.instructions"
+        placeholder="Any special care required?"
+      ></textarea>
+
+      <!-- BOOKING BUTTON -->
+      <button type="submit" class="book-btn">
+        Book Grooming Appointment 🐾
+      </button>
+
+      <!-- SUCCESS MESSAGE -->
+      <p class="success" *ngIf="successMessage">
+        {{ successMessage }}
+      </p>
+
+      <!-- ERROR MESSAGE -->
+      <p class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<app-user-footer></app-user-footer>>

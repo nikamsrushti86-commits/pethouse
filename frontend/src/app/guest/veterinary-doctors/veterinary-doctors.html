@@ -1,0 +1,234 @@
+
+<app-guest-navbar></app-guest-navbar>
+
+<!-- HERO SECTION -->
+<section class="vet-hero">
+
+  <div class="hero-content">
+
+    <span>🐾 EXPERT PET HEALTHCARE</span>
+
+    <h1>
+      Meet Our Expert<br>
+      <span>Veterinary Doctors ❤️</span>
+    </h1>
+
+    <p>
+      Your pets deserve the best healthcare.
+      Connect with experienced veterinary doctors
+      and keep your lovely companions healthy and happy.
+    </p>
+
+    <a href="#doctors" class="hero-btn">
+      Meet Our Doctors 🩺
+    </a>
+
+  </div>
+
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=900"
+      alt="Veterinary doctor caring for a pet">
+  </div>
+
+</section>
+
+<!-- DOCTORS SECTION -->
+<section class="doctors-section" id="doctors">
+
+  <div class="section-title">
+
+    <span>OUR PROFESSIONAL TEAM</span>
+
+    <h2>Find Your Veterinary Doctor</h2>
+
+    <p>
+      Choose the right doctor for your pet's healthcare needs.
+    </p>
+
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+
+    <input
+      type="text"
+      placeholder="Search doctor or specialization..."
+      [(ngModel)]="searchText">
+
+  </div>
+
+  <!-- CATEGORY FILTER -->
+  <div class="category-buttons">
+
+    <button
+      *ngFor="let category of categories"
+      [class.active]="selectedCategory === category"
+      (click)="filterDoctors(category)">
+
+      {{ category }}
+
+    </button>
+
+  </div>
+
+  <!-- DOCTOR CARDS -->
+  <div class="doctor-grid">
+
+    <div
+      class="doctor-card"
+      *ngFor="let doctor of filteredDoctors">
+
+      <!-- DOCTOR IMAGE -->
+      <div class="doctor-image">
+
+        <img
+          [src]="doctor.image"
+          [alt]="doctor.name">
+
+        <span class="available-badge">
+          Available
+        </span>
+
+      </div>
+
+      <!-- DOCTOR INFO -->
+      <div class="doctor-info">
+
+        <span class="doctor-category">
+          {{ doctor.category }}
+        </span>
+
+        <h3>
+          {{ doctor.name }}
+        </h3>
+
+        <p class="specialization">
+          {{ doctor.specialization }}
+        </p>
+
+        <p>
+          {{ doctor.description }}
+        </p>
+
+        <!-- DOCTOR DETAILS -->
+        <div class="doctor-details">
+
+          <span>
+            🎓 {{ doctor.qualification }}
+          </span>
+
+          <span>
+            💼 {{ doctor.experience }}
+          </span>
+
+          <span>
+            📅 {{ doctor.available }}
+          </span>
+
+        </div>
+
+        <!-- BOOK APPOINTMENT -->
+        <button
+          class="book-btn"
+          (click)="bookAppointment(doctor)">
+
+          Book Appointment ❤️
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- NO RESULTS -->
+  <div
+    class="no-doctors"
+    *ngIf="!isLoadingDoctors && filteredDoctors.length === 0">
+
+    <h3>
+      😔 No Doctors Found
+    </h3>
+
+    <p>
+      Try searching with another name or category.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services-section">
+
+  <div class="section-title">
+
+    <span>COMPLETE PET HEALTHCARE</span>
+
+    <h2>Our Veterinary Services</h2>
+
+    <p>
+      We care about every little member of your family.
+    </p>
+
+  </div>
+
+  <!-- SERVICES GRID -->
+  <div class="services-grid">
+
+    <div class="service-card">
+
+      <div>💉</div>
+
+      <h3>Vaccination</h3>
+
+      <p>
+        Protect your pets from common diseases with proper vaccination.
+      </p>
+
+    </div>
+
+    <div class="service-card">
+
+      <div>🩺</div>
+
+      <h3>Health Checkup</h3>
+
+      <p>
+        Regular health examinations for happy and healthy pets.
+      </p>
+
+    </div>
+
+    <div class="service-card">
+
+      <div>🏥</div>
+
+      <h3>Surgery</h3>
+
+      <p>
+        Professional surgical care for pets when they need it.
+      </p>
+
+    </div>
+
+    <div class="service-card">
+
+      <div>🦷</div>
+
+      <h3>Dental Care</h3>
+
+      <p>
+        Maintain your pet's dental hygiene and oral health.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<app-guest-footer></app-guest-footer>

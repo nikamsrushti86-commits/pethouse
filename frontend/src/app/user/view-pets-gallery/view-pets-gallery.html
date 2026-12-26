@@ -1,0 +1,163 @@
+
+<app-user-navbar></app-user-navbar>
+
+<!-- HERO SECTION -->
+<section class="gallery-hero">
+  <div class="hero-content">
+    <span class="tag">🐾 FIND YOUR NEW BEST FRIEND</span>
+    <h1>Meet Our Lovely Pets ❤️</h1>
+
+    <p>
+      Every pet deserves a loving home.
+      Explore our adorable pets and find your perfect companion.
+    </p>
+
+    <a routerLink="/user/adopt-pet" class="hero-btn">
+      Start Adoption →
+    </a>
+  </div>
+
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=700"
+      alt="Cute dog">
+  </div>
+</section>
+
+<!-- PET GALLERY -->
+<section class="gallery-section">
+
+  <div class="section-heading">
+    <h2>Explore Available Pets 🐶</h2>
+    <p>Choose your favourite pet and give them a happy home.</p>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-container">
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      placeholder="🔍 Search by pet name, breed or category...">
+  </div>
+
+  <!-- CATEGORY FILTER -->
+  <div class="category-buttons">
+    <button
+      *ngFor="let category of categories"
+      [class.active]="selectedCategory === category"
+      (click)="filterPets(category)">
+      {{ category }}
+    </button>
+  </div>
+
+  <!-- PET COUNT -->
+  <div class="result-count">
+    Showing {{ filteredPets.length }} Pets
+  </div>
+
+  <!-- LOADING MESSAGE -->
+  <div class="empty-message" *ngIf="loading">
+    <div>🐾</div>
+    <h2>Loading Pets...</h2>
+    <p>Please wait while we load available pets.</p>
+  </div>
+
+  <!-- PET CARDS -->
+  <div class="pets-grid" *ngIf="!loading">
+
+    <div
+      class="pet-card"
+      *ngFor="let pet of filteredPets">
+
+      <!-- PET IMAGE -->
+      <div class="pet-image">
+
+        <img
+          *ngIf="pet.image; else noPetImage"
+          [src]="pet.image"
+          [alt]="pet.name"
+          (error)="onImageError(pet)">
+
+        <ng-template #noPetImage>
+          <div class="no-image">
+            <span>🐾</span>
+            <p>Pet Image</p>
+          </div>
+        </ng-template>
+
+        <span class="available-badge">
+          {{ pet.status }}
+        </span>
+
+      </div>
+
+      <!-- PET DETAILS -->
+      <div class="pet-details">
+
+        <span class="pet-category">
+          {{ pet.category }}
+        </span>
+
+        <h3>{{ pet.name }}</h3>
+
+        <p class="breed">{{ pet.breed }}</p>
+
+        <div class="pet-info">
+          <span>🎂 {{ pet.age }}</span>
+          <span>⚥ {{ pet.gender }}</span>
+        </div>
+
+        <p class="location" *ngIf="pet.location">
+          📍 {{ pet.location }}
+        </p>
+
+        <p class="description">
+          {{ pet.description }}
+        </p>
+
+        <button
+          class="adopt-btn"
+          (click)="adoptPet(pet)"
+          [disabled]="pet.status !== 'Available'">
+          Adopt Now ❤️
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- NO PETS MESSAGE -->
+  <div
+    class="empty-message"
+    *ngIf="!loading && filteredPets.length === 0">
+
+    <div>🐾</div>
+    <h2>No Pets Found!</h2>
+    <p>Try searching with another name or category.</p>
+
+    <button (click)="clearFilters()">
+      Clear Filters
+    </button>
+
+  </div>
+
+</section>
+
+<!-- BOTTOM BANNER -->
+<section class="adoption-banner">
+
+  <h2>Give Them a Forever Home! ❤️</h2>
+
+  <p>
+    A little love can change an animal's entire life.
+    Adopt a pet and make a difference.
+  </p>
+
+  <a routerLink="/user/adopt-pet">
+    Apply For Adoption →
+  </a>
+
+</section>
+
+<app-user-footer></app-user-footer>

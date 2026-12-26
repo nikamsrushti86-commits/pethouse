@@ -1,0 +1,392 @@
+
+<app-user-navbar></app-user-navbar>
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="shop-hero">
+
+  <div class="hero-content">
+
+    <span class="hero-tag">
+      🐾 PET HOUSE PET SHOP
+    </span>
+
+    <h1>
+      Everything Your Pet
+      <span>Needs ❤️</span>
+    </h1>
+
+    <p>
+      Find the best food, toys, accessories and grooming
+      products for your beloved pets.
+    </p>
+
+    <a href="#products" class="hero-btn">
+      🛍️ Shop Now
+    </a>
+
+  </div>
+
+</section>
+
+<!-- ================= PRODUCTS SECTION ================= -->
+
+<section class="products-section" id="products">
+
+  <div class="section-heading">
+
+    <span class="section-tag">
+      OUR PRODUCTS
+    </span>
+
+    <h2>
+      Pet <span>Shop</span>
+    </h2>
+
+    <p>
+      Quality products for happy and healthy pets.
+    </p>
+
+  </div>
+
+  <!-- ================= SEARCH ================= -->
+
+  <div class="shop-controls">
+
+    <div class="search-box">
+
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        (input)="filterProducts()"
+        placeholder="🔍 Search pet products..."
+      />
+
+    </div>
+
+    <!-- ================= CATEGORY FILTER ================= -->
+
+    <div class="category-filter">
+
+      <button
+        type="button"
+        *ngFor="let category of categories"
+        [class.active]="selectedCategory === category"
+        (click)="selectCategory(category)"
+      >
+        {{ category }}
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- ================= LOADING ================= -->
+
+  <div class="loading-message" *ngIf="loading">
+
+    <div class="loader"></div>
+
+    <p>🐾 Loading pet products...</p>
+
+  </div>
+
+  <!-- ================= ERROR MESSAGE ================= -->
+
+  <div
+    class="error-message"
+    *ngIf="!loading && errorMessage"
+  >
+
+    <p>⚠️ {{ errorMessage }}</p>
+
+    <button
+      type="button"
+      (click)="getProducts()"
+    >
+      Try Again
+    </button>
+
+  </div>
+
+  <!-- ================= PRODUCTS GRID ================= -->
+
+  <div
+    class="products-grid"
+    *ngIf="!loading && !errorMessage && filteredProducts.length > 0"
+  >
+
+    <div
+      class="product-card"
+      *ngFor="let product of filteredProducts"
+    >
+
+      <!-- PRODUCT IMAGE -->
+
+      <div class="product-image-container">
+
+        <img
+          class="product-image"
+          [src]="getProductImage(product.image)"
+          [alt]="product.name || product.productName || 'Pet Product'"
+          (error)="onImageError($event)"
+        />
+
+        <span class="product-category">
+          {{ product.category }}
+        </span>
+
+      </div>
+
+      <!-- PRODUCT DETAILS -->
+
+      <div class="product-details">
+
+        <h3>
+          {{ product.name || product.productName }}
+        </h3>
+
+        <p class="product-description">
+          {{ product.description || 'Quality product for your lovely pet.' }}
+        </p>
+
+        <div class="product-rating">
+          ⭐ {{ product.rating || 4.5 }}
+        </div>
+
+        <!-- PRICE AND CART BUTTON -->
+
+        <div class="product-bottom">
+
+          <div class="product-price">
+            ₹{{ product.price }}
+          </div>
+
+          <button
+            type="button"
+            class="add-cart-btn"
+            [disabled]="addingProductIds.has(product._id)"
+            (click)="addToCart(product)"
+          >
+
+            <span *ngIf="!addingProductIds.has(product._id)">
+              🛒 Add to Cart
+            </span>
+
+            <span *ngIf="addingProductIds.has(product._id)">
+              Adding...
+            </span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ================= NO PRODUCTS ================= -->
+
+  <div
+    class="no-products"
+    *ngIf="!loading && !errorMessage && filteredProducts.length === 0"
+  >
+
+    <div class="no-products-icon">
+      🐶
+    </div>
+
+    <h3>No Products Found</h3>
+
+    <p>
+      Sorry! No products available for your search.
+    </p>
+
+    <button
+      type="button"
+      (click)="searchText = ''; selectCategory('All')"
+    >
+      View All Products
+    </button>
+
+  </div>
+
+</section>
+
+<!-- ================= CART SECTION ================= -->
+
+<section class="cart-section">
+
+  <div class="cart-heading">
+
+    <span class="section-tag">
+      YOUR SHOPPING
+    </span>
+
+    <h2>
+      🛒 My <span>Cart</span>
+    </h2>
+
+    <p>
+      Your selected pet products
+    </p>
+
+    <div class="cart-count">
+      {{ cartCount }} Items
+    </div>
+
+  </div>
+
+  <!-- ================= CART MESSAGE ================= -->
+
+  <div
+    class="cart-message"
+    *ngIf="cartMessage"
+  >
+    {{ cartMessage }}
+  </div>
+
+  <!-- ================= EMPTY CART ================= -->
+
+  <div
+    class="cart-empty"
+    *ngIf="cartItems.length === 0"
+  >
+
+    <div class="empty-cart-icon">
+      🛍️
+    </div>
+
+    <h3>Your Cart Is Empty</h3>
+
+    <p>
+      Add your favorite pet products to your cart.
+    </p>
+
+  </div>
+
+  <!-- ================= CART ITEMS ================= -->
+
+  <div
+    class="cart-items"
+    *ngIf="cartItems.length > 0"
+  >
+
+    <div
+      class="cart-item"
+      *ngFor="let item of cartItems"
+    >
+
+      <!-- CART PRODUCT IMAGE -->
+
+      <div class="cart-item-image">
+
+        <img
+          [src]="getProductImage(item.product.image)"
+          [alt]="item.product.name || item.product.productName || 'Pet Product'"
+          (error)="onImageError($event)"
+        />
+
+      </div>
+
+      <!-- CART PRODUCT INFO -->
+
+      <div class="cart-item-info">
+
+        <h4>
+          {{ item.product.name || item.product.productName }}
+        </h4>
+
+        <p class="cart-item-category">
+          {{ item.product.category }}
+        </p>
+
+        <p class="cart-item-price">
+          Price: ₹{{ item.product.price }}
+        </p>
+
+        <!-- QUANTITY CONTROLS -->
+
+        <div class="quantity-controls">
+
+          <button
+            type="button"
+            class="quantity-btn"
+            (click)="decreaseQuantity(item)"
+          >
+            −
+          </button>
+
+          <span class="quantity-number">
+            {{ item.quantity }}
+          </span>
+
+          <button
+            type="button"
+            class="quantity-btn"
+            (click)="increaseQuantity(item)"
+          >
+            +
+          </button>
+
+        </div>
+
+        <!-- ITEM TOTAL -->
+
+        <p class="item-total">
+          Item Total:
+          <strong>
+            ₹{{ getItemTotal(item) }}
+          </strong>
+        </p>
+
+        <!-- REMOVE ITEM -->
+
+        <button
+          type="button"
+          class="remove-cart-btn"
+          (click)="removeFromCart(item)"
+        >
+          🗑️ Remove
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ================= GRAND TOTAL ================= -->
+
+  <div
+    class="cart-total-section"
+    *ngIf="cartItems.length > 0"
+  >
+
+    <div class="cart-total-row">
+
+      <span>Total Items:</span>
+
+      <strong>
+        {{ cartCount }}
+      </strong>
+
+    </div>
+
+    <div class="cart-total-row grand-total">
+
+      <span>Grand Total:</span>
+
+      <strong>
+        ₹{{ cartTotal }}
+      </strong>
+
+    </div>
+
+  </div>
+
+</section>
+
+<app-user-footer></app-user-footer>

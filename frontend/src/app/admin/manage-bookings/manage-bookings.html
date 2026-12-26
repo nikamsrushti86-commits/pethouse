@@ -1,0 +1,109 @@
+﻿<div class="bookings-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <h1>&#128197; Manage Bookings</h1>
+      <p>Manage Veterinary and Grooming Bookings</p>
+    </div>
+
+    <button class="refresh-btn" (click)="loadBookings()">
+      &#128260; Refresh
+    </button>
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="stats-container">
+
+    <div class="stat-card">
+      <h3>Total Bookings</h3>
+      <h2>{{ totalBookings }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <h3>Grooming Bookings</h3>
+      <h2>{{ groomingBookings }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <h3>Veterinary Bookings</h3>
+      <h2>{{ veterinaryBookings }}</h2>
+    </div>
+
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      placeholder="Search by pet name, owner or booking type..."
+    />
+  </div>
+
+  <p *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </p>
+
+  <p *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="loading">
+    Loading bookings... Please wait.
+  </p>
+
+  <!-- BOOKINGS TABLE -->
+  <div class="table-container" *ngIf="!loading">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Sr.No</th>
+          <th>Booking Type</th>
+          <th>Owner Name</th>
+          <th>Pet Name</th>
+          <th>Phone</th>
+          <th>Service</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let booking of filteredBookings; let i = index">
+
+          <td>{{ i + 1 }}</td>
+          <td>{{ booking.type }}</td>
+          <td>{{ booking.ownerName || booking.name || 'N/A' }}</td>
+          <td>{{ booking.petName || 'N/A' }}</td>
+          <td>{{ booking.phone || 'N/A' }}</td>
+          <td>{{ booking.service || 'N/A' }}</td>
+
+          <td>
+            {{ booking.date ? (booking.date | date:'dd-MM-yyyy') : 'N/A' }}
+          </td>
+
+          <td>{{ booking.time || 'N/A' }}</td>
+
+          <!-- STATUS -->
+          <td>
+            <span
+              class="status-badge"
+              [ngClass]="(booking.status || booking.bookingStatus || 'Pending').toLowerCase()">
+              {{ booking.status || booking.bookingStatus || 'Pending' }}
+            </span>
+          </td>
+
+          <!-- ACTION BUTTONS -->
+         <!-- ACTION BUTTONS -->
+<td>
+  <div class="action-buttons">
+    <button type="button" class="approve-btn" (click)="updateStatus(booking, 'Approved')">Approve</button>
+    <button type="button" class="reject-btn" (click)="updateStatus(booking, 'Rejected')">Reject</button>
+    <button type="button" class="delete-btn" (click)="deleteBooking(booking)">Delete</button>
+  </div>
+</td>

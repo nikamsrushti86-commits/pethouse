@@ -1,0 +1,117 @@
+
+<app-guest-navbar></app-guest-navbar>
+
+<!-- HERO SECTION -->
+<section class="adoption-hero">
+  <div class="hero-content">
+    <span>🐾 GIVE THEM A LOVING HOME</span>
+
+    <h1>
+      Adopt A Pet,<br>
+      <span>Save A Life ❤️</span>
+    </h1>
+
+    <p>
+      Every pet deserves love, care and happiness.
+      Find your perfect companion and give them
+      a forever loving home.
+    </p>
+
+    
+  </div>
+
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=900"
+      alt="Cute dog">
+  </div>
+</section>
+
+<!-- AVAILABLE PETS -->
+<section class="available-pets" id="available-pets">
+
+  <div class="section-title">
+    <span>FIND YOUR BEST FRIEND</span>
+    <h2>Pets Available For Adoption</h2>
+    <p>Choose your favourite pet and give them a forever home.</p>
+  </div>
+
+  <!-- CATEGORY FILTER -->
+  <div class="category-buttons">
+    <button
+      *ngFor="let category of categories"
+      [class.active]="selectedCategory === category"
+      (click)="filterPets(category)">
+      {{ category }}
+    </button>
+  </div>
+
+  <!-- PET CARDS -->
+  <div class="pet-grid">
+
+    <div class="pet-card" *ngFor="let pet of filteredPets">
+
+      <div class="pet-image">
+        <img [src]="pet.image" [alt]="pet.name">
+        <span class="available-badge">Available</span>
+      </div>
+
+      <div class="pet-info">
+
+        <span class="pet-type">{{ pet.category }}</span>
+
+        <h3>{{ pet.name }}</h3>
+
+        <p>{{ pet.description }}</p>
+
+        <div class="pet-details">
+          <span>🎂 {{ pet.age }}</span>
+          <span>⚧ {{ pet.gender }}</span>
+        </div>
+
+        <button class="adopt-btn"
+          (click)="adoptPet(pet)">
+          Adopt Now ❤️
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ADOPTION PROCESS -->
+<section class="process-section">
+
+  <div class="section-title">
+    <span>SIMPLE & EASY</span>
+    <h2>How Adoption Works</h2>
+    <p>Three simple steps to welcome your new family member.</p>
+  </div>
+
+  <div class="process-grid">
+
+    <div class="process-card">
+      <div class="process-icon">🐶</div>
+      <h3>01. Choose Your Pet</h3>
+      <p>Explore our lovely pets and choose your favourite companion.</p>
+    </div>
+
+    <div class="process-card">
+      <div class="process-icon">📝</div>
+      <h3>02. Apply For Adoption</h3>
+      <p>Register and submit your adoption request with the required details.</p>
+    </div>
+
+    <div class="process-card">
+      <div class="process-icon">🏡</div>
+      <h3>03. Welcome Home</h3>
+      <p>Complete the adoption process and welcome your new family member.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<app-guest-footer></app-guest-footer>

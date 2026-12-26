@@ -1,0 +1,186 @@
+
+.login-container {
+  min-height: 100vh;
+  background: #fff7ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.login-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1000px;
+  width: 100%;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+}
+
+.login-left {
+  background: linear-gradient(135deg, #ffb36b, #ff8742);
+  color: white;
+  text-align: center;
+  padding: 50px 35px;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  margin-bottom: 45px;
+}
+
+.login-left h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.login-left p {
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.pet-image {
+  margin: 30px auto;
+}
+
+.pet-image img {
+  width: 230px;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 7px solid white;
+}
+
+.login-left h3 {
+  font-size: 22px;
+}
+
+.login-right {
+  padding: 55px 40px;
+}
+
+.login-right h2 {
+  color: #49301f;
+  font-size: 27px;
+}
+
+.subtitle {
+  color: #888;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 9px;
+  color: #49301f;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #ff8c42;
+}
+
+.password-box {
+  position: relative;
+}
+
+.password-box span {
+  position: absolute;
+  right: 14px;
+  top: 13px;
+  cursor: pointer;
+}
+
+.password-box input {
+  padding-right: 45px;
+}
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.login-options a,
+.register-link a {
+  color: #f07832;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #ff8c42;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-btn:hover {
+  background: #e8752c;
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 25px;
+  color: #666;
+}
+
+.back-home {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #49301f;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .login-card {
+    grid-template-columns: 1fr;
+  }
+
+  .login-left {
+    padding: 30px 20px;
+  }
+
+  .login-left .logo {
+    margin-bottom: 20px;
+  }
+
+  .pet-image img {
+    width: 150px;
+    height: 150px;
+  }
+
+  .login-right {
+    padding: 35px 22px;
+  }
+
+  .login-options {
+    flex-wrap: wrap;
+  }
+}
+

@@ -1,0 +1,203 @@
+
+<app-guest-navbar></app-guest-navbar>
+
+<!-- REGISTER SECTION -->
+<section class="register-section">
+
+  <!-- LEFT SIDE -->
+  <div class="register-image">
+
+    <div class="image-content">
+
+      <div class="welcome-icon">🐾</div>
+
+      <h1>Welcome to Pet House!</h1>
+
+      <p>
+        Every pet deserves love, care and a happy home.
+        Join our Pet House family today!
+      </p>
+
+      
+      
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="register-container">
+
+    <div class="register-card">
+
+      <h2>Create Account ❤️</h2>
+
+      <p class="subtitle">
+        Register and become a part of our Pet House family.
+      </p>
+
+      <!-- SUCCESS MESSAGE -->
+      <div class="success-message" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+
+      <!-- ERROR MESSAGE -->
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <form
+        (ngSubmit)="registerUser()"
+        #registerForm="ngForm">
+
+        <!-- FULL NAME -->
+        <div class="form-group">
+
+          <label>Full Name</label>
+
+          <input
+            type="text"
+            name="fullName"
+            [(ngModel)]="fullName"
+            placeholder="Enter your full name"
+            required
+            minlength="3">
+
+        </div>
+
+        <!-- EMAIL -->
+        <div class="form-group">
+
+          <label>Email Address</label>
+
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="Enter your email"
+            required
+            email>
+
+        </div>
+
+        <!-- PHONE -->
+        <div class="form-group">
+
+          <label>Phone Number</label>
+
+          <input
+            type="tel"
+            name="phone"
+            [(ngModel)]="phone"
+            placeholder="Enter 10 digit mobile number"
+            maxlength="10"
+            pattern="[0-9]{10}"
+            required>
+
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="form-group">
+
+          <label>Password</label>
+
+          <div class="password-box">
+
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              name="password"
+              [(ngModel)]="password"
+              placeholder="Create password"
+              minlength="6"
+              required>
+
+            <button
+              type="button"
+              class="show-password"
+              (click)="togglePassword()">
+
+              {{ showPassword ? 'Hide' : 'Show' }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="form-group">
+
+          <label>Confirm Password</label>
+
+          <div class="password-box">
+
+            <input
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              name="confirmPassword"
+              [(ngModel)]="confirmPassword"
+              placeholder="Confirm your password"
+              required>
+
+            <button
+              type="button"
+              class="show-password"
+              (click)="toggleConfirmPassword()">
+
+              {{ showConfirmPassword ? 'Hide' : 'Show' }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- TERMS -->
+        <div class="terms">
+
+          <input
+            type="checkbox"
+            name="agreeTerms"
+            [(ngModel)]="agreeTerms"
+            required>
+
+          <label>
+            I agree to the Terms & Conditions
+          </label>
+
+        </div>
+
+        <!-- REGISTER BUTTON -->
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="!registerForm.valid || isLoading">
+
+          {{ isLoading ? 'Creating Account...' : 'Create Account 🐾' }}
+
+        </button>
+
+        <!-- LOGIN LINK -->
+        <p class="login-text">
+          Already have an account?
+          <a routerLink="/guest/login">Login Here</a>
+        </p>
+
+        <a routerLink="/guest/home" class="back-home">
+          ← Back to Home
+        </a>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <p>
+    © 2026 Pet House. All Rights Reserved. 🐾
+  </p>
+
+</footer>

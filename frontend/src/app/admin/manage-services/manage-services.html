@@ -1,0 +1,243 @@
+
+<div class="services-container">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div>
+      <h1>🛠️ Manage Services</h1>
+      <p>Manage all Pet House services here</p>
+    </div>
+
+    <button class="add-btn" (click)="openAddForm()">
+      + Add New Service
+    </button>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-container">
+
+    <div class="stat-card">
+      <div class="stat-icon">🛠️</div>
+      <div>
+        <h3>{{ services?.length || 0 }}</h3>
+        <p>Total Services</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <div>
+        <h3>{{ activeServicesCount }}</h3>
+        <p>Available Services</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🐾</div>
+      <div>
+        <h3>5</h3>
+        <p>Service Categories</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ADD / EDIT FORM -->
+  <div class="form-card" *ngIf="showForm">
+
+    <div class="form-header">
+      <h2>
+        {{ isEditing ? '✏️ Edit Service' : '➕ Add New Service' }}
+      </h2>
+
+      <button class="close-btn" (click)="closeForm()">✖</button>
+    </div>
+
+    <form (ngSubmit)="saveService()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Service Name *</label>
+
+          <select
+            name="serviceName"
+            [(ngModel)]="serviceForm.serviceName"
+            required>
+
+            <option value="">Select Service</option>
+            <option value="Veterinary Consultation">Veterinary Consultation</option>
+            <option value="Pet Grooming">Pet Grooming</option>
+            <option value="Pet Training">Pet Training</option>
+            <option value="Pet Boarding">Pet Boarding</option>
+            <option value="Pet Vaccination">Pet Vaccination</option>
+
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Price (₹) *</label>
+
+          <input
+            type="number"
+            name="price"
+            [(ngModel)]="serviceForm.price"
+            min="0"
+            placeholder="Enter service price"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Duration *</label>
+
+          <input
+            type="text"
+            name="duration"
+            [(ngModel)]="serviceForm.duration"
+            placeholder="Example: 30 Minutes"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+
+          <select
+            name="status"
+            [(ngModel)]="serviceForm.status">
+
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Description *</label>
+
+          <textarea
+            name="description"
+            [(ngModel)]="serviceForm.description"
+            rows="4"
+            placeholder="Enter service description"
+            required>
+          </textarea>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="closeForm()">
+          Cancel
+        </button>
+
+        <button type="submit" class="save-btn">
+          {{ isEditing ? 'Update Service' : 'Save Service' }}
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- SERVICES TABLE -->
+  <div class="table-card">
+
+    <div class="table-header">
+      <h2>📋 All Services</h2>
+
+      <button class="refresh-btn" (click)="loadServices()">
+        🔄 Refresh
+      </button>
+    </div>
+
+    <!-- TABLE: NO LOADING CONDITION -->
+
+    <div class="table-responsive">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Service Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Duration</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr
+            *ngFor="let service of (services || []); let i = index">
+
+            <td>{{ i + 1 }}</td>
+
+            <td class="service-name">
+              {{ service.serviceName }}
+            </td>
+
+            <td>
+              {{ service.description }}
+            </td>
+
+            <td>
+              ₹{{ service.price }}
+            </td>
+
+            <td>
+              {{ service.duration }}
+            </td>
+
+            <td>
+              <span
+                class="status-badge"
+                [ngClass]="service.status === 'Active' ? 'active' : 'inactive'">
+
+                {{ service.status }}
+
+              </span>
+            </td>
+
+            <td class="actions">
+
+              <button
+                class="edit-btn"
+                (click)="editService(service)">
+                ✏️ Edit
+              </button>
+
+              <button
+                class="delete-btn"
+                (click)="deleteService(service._id)">
+                🗑️ Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+          <!-- EMPTY MESSAGE -->
+
+          <tr *ngIf="!services || services.length === 0">
+            <td colspan="7" class="no-data">
+              🐾 No Services Available
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,223 @@
+
+<app-guest-navbar></app-guest-navbar>
+
+<div class="testimonial-page">
+
+  <!-- ================= HERO SECTION ================= -->
+
+  <section class="testimonial-hero">
+
+    <div class="hero-content">
+
+      <span class="hero-tag">
+        ❤️ Voices of Happiness
+      </span>
+
+      <h1>
+        What Our Happy<br>
+        <span>Pet Families Say!</span>
+      </h1>
+
+      <p>
+        Every smile tells a story and every review
+        inspires us to help more pets find loving homes.
+        Discover the happiness shared by our Pet House families.
+      </p>
+
+      <!-- READ TESTIMONIALS BUTTON -->
+
+      <button
+        type="button"
+        class="hero-btn"
+        (click)="scrollToReviews()">
+
+        Read Testimonials →
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= REVIEWS SECTION ================= -->
+
+  <section
+    class="reviews-section"
+    id="reviews">
+
+    <div class="reviews-container">
+
+      <!-- SECTION HEADING -->
+
+      <div class="section-heading">
+
+        <span class="section-tag">
+          💕 Happy Pet Families
+        </span>
+
+        <h2>
+          Our Happy <span>Testimonials</span>
+        </h2>
+
+        <p>
+          Hear what our lovely pet parents have to say
+          about their experience with Pet House.
+        </p>
+
+      </div>
+
+
+      <!-- LOADING MESSAGE -->
+
+      <div
+        class="loading-message"
+        *ngIf="loading">
+
+        Loading Testimonials...
+      </div>
+
+
+      <!-- ERROR MESSAGE -->
+
+      <div
+        class="error-message"
+        *ngIf="!loading && errorMessage">
+
+        {{ errorMessage }}
+
+        <button
+          type="button"
+          (click)="loadTestimonials()">
+
+          Try Again
+        </button>
+
+      </div>
+
+
+      <!-- TESTIMONIAL CARDS -->
+
+      <div
+        class="reviews-grid"
+        *ngIf="!loading && !errorMessage && testimonials.length > 0">
+
+        <div
+          class="testimonial-card"
+          *ngFor="let testimonial of testimonials">
+
+          <!-- QUOTE ICON -->
+
+          <div class="quote-icon">
+            “
+          </div>
+
+          <!-- RATING -->
+
+          <div class="rating">
+
+            <span
+              *ngFor="let star of [1,2,3,4,5]"
+              [class.active]="star <= testimonial.rating">
+
+              ★
+
+            </span>
+
+          </div>
+
+          <!-- REVIEW MESSAGE -->
+
+          <p class="review-message">
+            {{ testimonial.message }}
+          </p>
+
+          <!-- USER DETAILS -->
+
+          <div class="review-user">
+
+            <div class="user-avatar">
+              {{ testimonial.userName.charAt(0).toUpperCase() }}
+            </div>
+
+            <div class="user-info">
+
+              <h3>
+                {{ testimonial.userName }}
+              </h3>
+
+              <span>
+                Happy Pet House Family ❤️
+              </span>
+
+            </div>
+
+          </div>
+
+          <!-- REVIEW DATE -->
+
+          <div
+            class="review-date"
+            *ngIf="testimonial.createdAt">
+
+            {{ testimonial.createdAt | date:'dd MMM yyyy' }}
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- NO TESTIMONIALS -->
+
+      <div
+        class="no-reviews"
+        *ngIf="!loading && !errorMessage && testimonials.length === 0">
+
+        <div class="no-reviews-icon">
+          💬
+        </div>
+
+        <h3>
+          No Testimonials Yet!
+        </h3>
+
+        <p>
+          Be the first to share your experience
+          with our Pet House family.
+        </p>
+
+      </div>
+
+
+      <!-- SHARE EXPERIENCE BUTTON -->
+
+      <div class="share-review">
+
+        <h3>
+          Have a Happy Experience?
+        </h3>
+
+        <p>
+          Your feedback helps us make Pet House even better.
+        </p>
+
+        <a
+          routerLink="/guest/login"
+          class="share-btn">
+
+          Login & Share Your Experience ❤️
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<app-guest-footer></app-guest-footer>

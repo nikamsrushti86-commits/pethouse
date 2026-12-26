@@ -1,0 +1,176 @@
+
+<app-guest-navbar></app-guest-navbar>
+
+<div class="success-page">
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-content">
+
+      <span class="hero-tag">❤️ Happy Tails, Happy Hearts</span>
+
+      <h1>
+        Every Pet Deserves<br>
+        A <span>Happy Ending!</span>
+      </h1>
+
+      <p>
+        Every adoption creates a beautiful story.
+        Explore the heartwarming journeys of pets
+        who found their forever homes with Pet House.
+      </p>
+
+     <a
+  routerLink="/guest/success-stories"
+  fragment="stories"
+  class="explore-btn">
+  Explore Success Stories →
+</a>
+
+    </div>
+  </section>
+
+  <!-- INTRO SECTION -->
+  <section class="intro-section">
+
+    <h2>🐾 Our Happy Adoption Stories</h2>
+
+    <p>
+      From rescue to forever home, these little lives
+      have found love, care and happiness. ❤️
+    </p>
+
+  </section>
+
+  <!-- STORIES SECTION -->
+  <section class="stories-section" id="stories">
+
+    <div class="story-grid">
+
+      <!-- DYNAMIC SUCCESS STORIES -->
+      <div class="story-card" *ngFor="let story of stories">
+
+        <!-- PET IMAGE -->
+        <div class="story-image">
+
+          <img
+            *ngIf="story.petId.image"
+            [src]="story.petId.image"
+            [alt]="story.petId.name">
+
+          <div
+            *ngIf="!story.petId.image"
+            class="no-pet-image">
+            🐾
+          </div>
+
+          <span class="adopted-label">
+            ✅ Adopted
+          </span>
+
+        </div>
+
+        <!-- STORY CONTENT -->
+        <div class="story-content">
+
+          <h3>
+            {{ story.petId.name }}'s Happy Beginning
+            {{ getPetEmoji(story.petId.category) }}
+          </h3>
+
+          <p class="owner">
+            👤 Adopted by: {{ story.fullName }}
+          </p>
+
+          <p class="date">
+            📅 Adoption:
+            {{ story.createdAt | date:'dd MMMM yyyy' }}
+          </p>
+
+          <p class="story-description">
+            {{ story.petId.description }}
+          </p>
+
+          <div class="story-footer">
+
+            <span>❤️ Forever Loved</span>
+
+            <span>👨‍👩‍👧 Happy Family</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- NO SUCCESS STORIES -->
+    <div class="no-stories" *ngIf="stories.length === 0">
+
+      <h3>🐾 No Success Stories Yet</h3>
+
+      <p>
+        Our happy adoption stories will appear here
+        once pets find their forever homes. ❤️
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- COUNTER SECTION -->
+  <section class="counter-section">
+
+    <div class="counter-box">
+
+      <h2>🐾 {{ totalAdopted }}</h2>
+
+      <p>Pets Adopted</p>
+
+    </div>
+
+    <div class="counter-box">
+
+      <h2>❤️ {{ totalFamilies }}</h2>
+
+      <p>Happy Families</p>
+
+    </div>
+
+    <div class="counter-box">
+
+      <h2>🐶 {{ totalAdopted }}</h2>
+
+      <p>Adopted Pets</p>
+
+    </div>
+
+    <div class="counter-box">
+
+      <h2>🌟 100%</h2>
+
+      <p>Love & Care</p>
+
+    </div>
+
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="bottom-section">
+
+    <h2>Be Someone's Happy Ending! ❤️</h2>
+
+    <p>
+      You can change a pet's life by giving them
+      a loving forever home. 🐾
+    </p>
+
+    <a routerLink="/guest/pet-adoption-center">
+      Adopt a Pet 🐾
+    </a>
+
+  </section>
+
+</div>
+<app-guest-footer></app-guest-footer>

@@ -1,0 +1,293 @@
+
+<!-- ================= WELCOME SECTION ================= -->
+
+<section class="welcome-banner">
+  <div>
+    <h1>Welcome Back, {{ adminName }}! 🐾</h1>
+    <p>Manage your pets, users and adoption activities.</p>
+  </div>
+
+  <div class="welcome-icon">🐕</div>
+</section>
+
+
+<!-- ================= DASHBOARD OVERVIEW ================= -->
+
+<h2 class="section-heading">Dashboard Overview</h2>
+
+<div class="dashboard-cards">
+
+  <!-- TOTAL PETS -->
+  <div class="card">
+    <div class="card-icon orange">🐶</div>
+    <div>
+      <p>Total Pets</p>
+      <h2>{{ totalPets }}</h2>
+      <small>Pets in system</small>
+    </div>
+  </div>
+
+  <!-- TOTAL USERS -->
+  <div class="card">
+    <div class="card-icon pink">👥</div>
+    <div>
+      <p>Total Users</p>
+      <h2>{{ totalUsers }}</h2>
+      <small>Registered users</small>
+    </div>
+  </div>
+
+  <!-- ADOPTION REQUESTS -->
+  <div class="card">
+    <div class="card-icon red">❤️</div>
+    <div>
+      <p>Adoption Requests</p>
+      <h2>{{ adoptionRequests }}</h2>
+      <small>Requests received</small>
+    </div>
+  </div>
+
+  <!-- TOTAL BOOKINGS -->
+  <div class="card">
+    <div class="card-icon blue">📅</div>
+    <div>
+      <p>Total Bookings</p>
+      <h2>{{ totalBookings }}</h2>
+      <small>All appointments</small>
+    </div>
+  </div>
+
+  <!-- GROOMING BOOKINGS -->
+  <div class="card">
+    <div class="card-icon orange">✂️</div>
+    <div>
+      <p>Grooming Bookings</p>
+      <h2>{{ groomingBookings }}</h2>
+      <small>Pet grooming appointments</small>
+    </div>
+  </div>
+
+  <!-- VETERINARY BOOKINGS -->
+  <div class="card">
+    <div class="card-icon blue">🩺</div>
+    <div>
+      <p>Veterinary Bookings</p>
+      <h2>{{ veterinaryBookings }}</h2>
+      <small>Vet appointments</small>
+    </div>
+  </div>
+
+  <!-- LOST AND FOUND -->
+  <div class="card">
+    <div class="card-icon orange">🔍</div>
+    <div>
+      <p>Lost & Found Reports</p>
+      <h2>{{ totalLostFound }}</h2>
+      <small>Pet records</small>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ================= REPORTS SECTION ================= -->
+
+<h2 class="section-heading">Reports & Analytics 📊</h2>
+
+<div class="quick-actions">
+
+  <a href="javascript:void(0)" (click)="showAdoptionReport()">
+    ❤️ &nbsp; View Adoption Report
+  </a>
+
+  <a href="javascript:void(0)" (click)="showBookingReport()">
+    📅 &nbsp; View Booking Report
+  </a>
+
+  <a href="javascript:void(0)" (click)="showLostFoundReport()">
+    🔍 &nbsp; View Lost & Found Report
+  </a>
+
+</div>
+
+
+<!-- ================= REPORT TABLE ================= -->
+
+<div class="report-container" *ngIf="reportType">
+
+  <div class="report-header">
+    <h2>
+      <span *ngIf="reportType === 'adoption'">
+        ❤️ Adoption Report
+      </span>
+
+      <span *ngIf="reportType === 'booking'">
+        📅 Booking Report
+      </span>
+
+      <span *ngIf="reportType === 'lostfound'">
+        🔍 Lost & Found Report
+      </span>
+    </h2>
+
+    <button class="close-btn" (click)="closeReport()">
+      ✖ Close
+    </button>
+  </div>
+
+
+  <!-- LOADING -->
+  <div class="report-message" *ngIf="reportLoading">
+    ⏳ Loading report... Please wait.
+  </div>
+
+
+  <!-- ERROR -->
+  <div class="report-message error" *ngIf="reportError">
+    {{ reportError }}
+  </div>
+
+
+  <!-- NO DATA -->
+  <div
+    class="report-message"
+    *ngIf="!reportLoading && !reportError && reportData.length === 0">
+
+    No records found.
+
+  </div>
+
+
+  <!-- ADOPTION REPORT TABLE -->
+  <div class="table-responsive"
+       *ngIf="!reportLoading && reportType === 'adoption' && reportData.length > 0">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Sr. No.</th>
+          <th>Pet Name</th>
+          <th>User Name</th>
+          <th>Phone</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of reportData; let i = index">
+          <td>{{ i + 1 }}</td>
+
+          <td>
+            {{ item.petId?.name || item.petName || 'N/A' }}
+          </td>
+
+          <td>
+            {{ item.userId?.name || item.fullName || 'N/A' }}
+          </td>
+
+          <td>
+            {{ item.phone || item.userId?.phone || 'N/A' }}
+          </td>
+
+          <td>
+            {{ item.status || 'Pending' }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+
+  <!-- BOOKING REPORT TABLE -->
+  <div class="table-responsive"
+       *ngIf="!reportLoading && reportType === 'booking' && reportData.length > 0">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Sr. No.</th>
+          <th>Owner Name</th>
+          <th>Pet Name</th>
+          <th>Service Type</th>
+          <th>Date</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of reportData; let i = index">
+          <td>{{ i + 1 }}</td>
+
+          <td>
+            {{ item.ownerName || item.name || 'N/A' }}
+          </td>
+
+          <td>
+            {{ item.petName || 'N/A' }}
+          </td>
+
+          <td>
+            {{ item.bookingCategory || item.service || 'N/A' }}
+          </td>
+
+          <td>
+            {{ item.date || 'N/A' }}
+          </td>
+
+          <td>
+            {{ item.time || 'N/A' }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+
+  <!-- LOST AND FOUND REPORT TABLE -->
+  <div class="table-responsive"
+       *ngIf="!reportLoading && reportType === 'lostfound' && reportData.length > 0">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Sr. No.</th>
+          <th>Pet Name</th>
+          <th>Pet Type</th>
+          <th>Status</th>
+          <th>Location</th>
+          <th>Contact Name</th>
+          <th>Phone</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of reportData; let i = index">
+          <td>{{ i + 1 }}</td>
+
+          <td>{{ item.petName || 'N/A' }}</td>
+
+          <td>{{ item.petType || 'N/A' }}</td>
+
+          <td>{{ item.status || 'N/A' }}</td>
+
+          <td>{{ item.location || 'N/A' }}</td>
+
+          <td>{{ item.contactName || 'N/A' }}</td>
+
+          <td>{{ item.phone || 'N/A' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+  <p>© 2026 Pet House | Admin Panel 🐾</p>
+</footer>

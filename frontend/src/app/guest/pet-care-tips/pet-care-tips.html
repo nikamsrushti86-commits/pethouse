@@ -1,0 +1,135 @@
+
+<app-guest-navbar></app-guest-navbar>
+
+<!-- PET CARE PAGE -->
+<div class="care-container">
+
+  <!-- HEADER -->
+  <div class="care-header">
+    <h1>❤️ Pet Care Tips</h1>
+    <p>Love Your Pets, Care For Them, Keep Them Healthy!</p>
+  </div>
+
+  <!-- INTRO SECTION -->
+  <div class="intro-section">
+
+    <div class="intro-text">
+      <h2>Welcome to Pet Care Guide 🐾</h2>
+
+      <p>
+        Taking care of pets is a responsibility filled with love.
+        Give your pets proper food, exercise, grooming and regular
+        veterinary checkups to keep them happy and healthy.
+      </p>
+    </div>
+
+    <div class="intro-image">
+      <img
+        src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=800"
+        alt="Dogs">
+    </div>
+
+  </div>
+
+  <!-- CATEGORY FILTER -->
+  <h2 class="section-title">Explore Pet Care Tips</h2>
+
+  <div class="filter-buttons">
+
+    <button
+      type="button"
+      *ngFor="let category of categories"
+      [class.active]="selectedCategory === category"
+      (click)="filterCare(category)">
+
+      {{ category }}
+
+    </button>
+
+  </div>
+
+  <!-- CARE CARDS -->
+  <div class="care-grid">
+
+    <div
+      class="care-card"
+      *ngFor="let care of filteredCareTips">
+
+      <!-- IMAGE -->
+      <img
+        [src]="care.image"
+        [alt]="care.title">
+
+      <!-- CARD INFO -->
+      <div class="care-info">
+
+        <span class="category">
+          {{ care.category }}
+        </span>
+
+        <h2>{{ care.title }}</h2>
+
+        <p>{{ care.description }}</p>
+
+        <!-- READ MORE / READ LESS BUTTON -->
+        <button
+          type="button"
+          class="read-more-btn"
+          (click)="viewDetails(care)">
+
+          {{ care.showDetails ? 'Read Less ↑' : 'Read More →' }}
+
+        </button>
+
+        <!-- CARE DETAILS -->
+        <div
+          class="care-details"
+          *ngIf="care.showDetails">
+
+          <h3>💡 Care Tip</h3>
+
+          <p>
+            {{ care.details }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- NO DATA -->
+    <div
+      class="no-data"
+      *ngIf="filteredCareTips.length === 0">
+
+      <h2>No Tips Found!</h2>
+
+    </div>
+
+  </div>
+
+  <!-- IMPORTANT TIPS -->
+  <div class="important-section">
+
+    <h2>⭐ Important Pet Care Tips</h2>
+
+    <div class="tips-list">
+
+      <div>🥗 Provide fresh and healthy food daily.</div>
+
+      <div>💧 Always keep clean drinking water.</div>
+
+      <div>🏃 Give regular exercise and playtime.</div>
+
+      <div>🛁 Maintain proper grooming and hygiene.</div>
+
+      <div>💉 Follow vaccination schedules recommended by your vet.</div>
+
+      <div>❤️ Give love, attention and a safe environment.</div>
+
+    </div>
+
+  </div>
+
+ <app-guest-footer></app-guest-footer>

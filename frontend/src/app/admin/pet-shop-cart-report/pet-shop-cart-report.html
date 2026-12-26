@@ -1,0 +1,163 @@
+
+<div class="cart-report-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <h1>🛒 Pet Shop Cart Report</h1>
+      <p>View all user cart details and product totals</p>
+    </div>
+
+    <button class="refresh-btn" (click)="refreshReport()">
+      🔄 Refresh Report
+    </button>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-cards">
+
+    <div class="summary-card">
+      <div class="summary-icon cart-icon">🛒</div>
+      <div>
+        <h3>Total Carts</h3>
+        <h2>{{ totalCarts }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon product-icon">📦</div>
+      <div>
+        <h3>Total Products</h3>
+        <h2>{{ totalProducts }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon revenue-icon">💰</div>
+      <div>
+        <h3>Total Cart Revenue</h3>
+        <h2>₹{{ totalRevenue | number:'1.2-2' }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SEARCH -->
+  <div class="report-toolbar">
+    <div class="search-box">
+      <span>🔍</span>
+
+      <input
+        type="text"
+        placeholder="Search by user name, email or product..."
+        [(ngModel)]="searchText"
+        (input)="searchCartReport()"
+      />
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-message" *ngIf="loading">
+    <div class="loader"></div>
+    <p>Loading Cart Report...</p>
+  </div>
+
+  <!-- ERROR -->
+  <div class="error-message" *ngIf="!loading && errorMessage">
+    ⚠️ {{ errorMessage }}
+  </div>
+
+  <!-- REPORT TABLE -->
+  <div
+    class="table-container"
+    *ngIf="!loading && !errorMessage"
+  >
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Sr. No.</th>
+          <th>User Name</th>
+          <th>Email</th>
+          <th>Product Name</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Item Total</th>
+          <th>Cart Total</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <ng-container
+          *ngFor="let cart of filteredCarts; let i = index"
+        >
+
+          <tr *ngFor="let item of cart.items; let j = index">
+
+            <td>{{ i + 1 }}</td>
+
+            <td class="user-name">
+              {{ getUserName(cart) }}
+            </td>
+
+            <td>{{ getUserEmail(cart) }}</td>
+
+            <td class="product-name">
+              {{ getProductName(item) }}
+            </td>
+
+            <td>
+              <span class="category-badge">
+                {{ getProductCategory(item) }}
+              </span>
+            </td>
+
+            <td>
+              ₹{{ item.price | number:'1.2-2' }}
+            </td>
+
+            <td>
+              <span class="quantity-badge">
+                {{ item.quantity }}
+              </span>
+            </td>
+
+            <td class="item-total">
+              ₹{{ getItemTotal(item) | number:'1.2-2' }}
+            </td>
+
+            <td class="cart-total">
+              ₹{{ cart.totalAmount | number:'1.2-2' }}
+            </td>
+
+            <td>{{ getCartDate(cart) }}</td>
+
+          </tr>
+
+        </ng-container>
+
+      </tbody>
+
+    </table>
+
+    <!-- EMPTY REPORT -->
+    <div
+      class="empty-message"
+      *ngIf="filteredCarts.length === 0"
+    >
+      <div class="empty-icon">🛒</div>
+
+      <h3>No Cart Report Found</h3>
+
+      <p>
+        No cart data is available. Users need to add products to their cart.
+      </p>
+    </div>
+
+  </div>
+
+</div>

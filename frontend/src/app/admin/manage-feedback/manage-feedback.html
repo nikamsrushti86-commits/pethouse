@@ -1,0 +1,144 @@
+
+<div class="feedback-container">
+
+  <div class="page-header">
+    <div>
+      <h1>💬 Manage Feedback</h1>
+      <p>View and manage user feedback</p>
+    </div>
+
+    <button class="refresh-btn" (click)="loadFeedback()">
+      🔄 Refresh
+    </button>
+  </div>
+
+  <div class="stats-card">
+    <h3>Total Feedback</h3>
+    <h2>{{ totalFeedback }}</h2>
+    <span>💬 User Responses</span>
+  </div>
+
+  <div class="feedback-box">
+
+    <div class="search-box">
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        placeholder="🔍 Search by name, email or message..."
+      />
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Sr.No</th>
+            <th>User Name</th>
+            <th>Email</th>
+            <th>Rating</th>
+            <th>Message</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let feedback of filteredFeedbacks; let i = index">
+
+            <td>{{ i + 1 }}</td>
+
+            <td>
+              {{ feedback.name || feedback.userId?.name || 'User' }}
+            </td>
+
+            <td>
+              {{ feedback.email || feedback.userId?.email || 'N/A' }}
+            </td>
+
+            <td>
+              ⭐ {{ feedback.rating || 'N/A' }}
+            </td>
+
+            <td class="message-cell">
+              {{ feedback.message || 'No message' }}
+            </td>
+
+            <td>
+              {{ feedback.createdAt ? (feedback.createdAt | date:'dd/MM/yyyy') : 'N/A' }}
+            </td>
+
+            <td class="action-buttons">
+              <button class="view-btn"
+                (click)="viewFeedback(feedback)">
+                👁 View
+              </button>
+
+              <button class="delete-btn"
+                (click)="deleteFeedback(feedback._id)">
+                🗑 Delete
+              </button>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredFeedbacks.length === 0">
+            <td colspan="7" class="no-data">
+              No feedback found 🐾
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- VIEW FEEDBACK MODAL -->
+  <div class="modal-overlay" *ngIf="selectedFeedback">
+
+    <div class="feedback-modal">
+
+      <div class="modal-header">
+        <h2>Feedback Details</h2>
+
+        <button class="close-btn" (click)="closeFeedback()">
+          ✖
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <p>
+          <strong>Name:</strong>
+          {{ selectedFeedback.name || selectedFeedback.userId?.name || 'User' }}
+        </p>
+
+        <p>
+          <strong>Email:</strong>
+          {{ selectedFeedback.email || selectedFeedback.userId?.email || 'N/A' }}
+        </p>
+
+        <p>
+          <strong>Rating:</strong>
+          ⭐ {{ selectedFeedback.rating || 'N/A' }}
+        </p>
+
+        <p>
+          <strong>Subject:</strong>
+          {{ selectedFeedback.subject || 'N/A' }}
+        </p>
+
+        <p>
+          <strong>Message:</strong>
+          {{ selectedFeedback.message || 'N/A' }}
+        </p>
+
+      </div>
+
+      <button class="close-modal-btn" (click)="closeFeedback()">
+        Close
+      </button>
+
+    </div>
+  </div>
+
+</div>
