@@ -1,5 +1,5 @@
 const Adoption = require('../models/Adoption');
-const Pet = require('../models/Pet');
+const Pet = require('../models/pet');
 
 // ========== CREATE ADOPTION REQUEST ==========
 
