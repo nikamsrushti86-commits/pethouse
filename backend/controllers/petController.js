@@ -1,4 +1,5 @@
-const Pet = require('../models/Pet');
+
+const Pet = require('../models/pet');
 
 // ================= ADD PET =================
 
@@ -8,13 +9,15 @@ exports.addPet = async (req, res) => {
 
         await pet.save();
 
-        res.status(201).json({
+        return res.status(201).json({
             message: 'Pet Added Successfully!',
             pet
         });
 
     } catch (error) {
-        res.status(400).json({
+        console.error('Add Pet Error:', error);
+
+        return res.status(400).json({
             message: 'Unable to Add Pet',
             error: error.message
         });
@@ -28,14 +31,16 @@ exports.getAllPets = async (req, res) => {
     try {
         const pets = await Pet.find().sort({ createdAt: -1 });
 
-        res.status(200).json({
+        return res.status(200).json({
             message: 'Pets Fetched Successfully!',
             count: pets.length,
             pets
         });
 
     } catch (error) {
-        res.status(500).json({
+        console.error('Get Pets Error:', error);
+
+        return res.status(500).json({
             message: 'Unable to Fetch Pets',
             error: error.message
         });
@@ -55,11 +60,14 @@ exports.getPetById = async (req, res) => {
             });
         }
 
-        res.status(200).json(pet);
+        return res.status(200).json(pet);
 
     } catch (error) {
-        res.status(400).json({
-            message: 'Invalid Pet ID'
+        console.error('Get Pet By ID Error:', error);
+
+        return res.status(400).json({
+            message: 'Invalid Pet ID',
+            error: error.message
         });
     }
 };
@@ -84,13 +92,15 @@ exports.updatePet = async (req, res) => {
             });
         }
 
-        res.status(200).json({
+        return res.status(200).json({
             message: 'Pet Updated Successfully!',
             pet
         });
 
     } catch (error) {
-        res.status(400).json({
+        console.error('Update Pet Error:', error);
+
+        return res.status(400).json({
             message: 'Unable to Update Pet',
             error: error.message
         });
@@ -110,12 +120,14 @@ exports.deletePet = async (req, res) => {
             });
         }
 
-        res.status(200).json({
+        return res.status(200).json({
             message: 'Pet Deleted Successfully!'
         });
 
     } catch (error) {
-        res.status(400).json({
+        console.error('Delete Pet Error:', error);
+
+        return res.status(400).json({
             message: 'Unable to Delete Pet',
             error: error.message
         });
