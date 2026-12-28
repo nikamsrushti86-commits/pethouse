@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 })
 export class ApiService {
 
-  private apiUrl = 'http://localhost:5000/api';
+  private apiUrl = 'https://pethouse-backend-yysv.onrender.com/api';
 
   constructor(private http: HttpClient) {}
 
@@ -268,6 +268,5 @@ export class ApiService {
   getUserCart(userId: string): Observable<any> {
     return this.http.get(`${this.apiUrl}/cart/user/${userId}`);
   }
-
 
 }
